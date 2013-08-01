@@ -1,0 +1,26 @@
+To write expressions with timeframes other than the defaults,
+write a factory method called _within_.
+Here is a simple implementation:
+
+````
+import java.util.concurrent.TimeUnit;
+
+import com.dhemery.polling.SystemClockTicker;
+import com.dhemery.polling.Ticker;
+
+public class Within {
+    public static Ticker within(long number, TimeUnit unit) {
+        return new SystemClockTicker(TimeUnit.MILLISECONDS.convert(number, unit));
+    }
+}
+````
+
+You can then drop this factory method into your expressions:
+
+    waitUntil(button, within(10, SECONDS), is(visible()));
+
+Note that by default `SystemClockTicker` polls every 1000 milliseconds.
+If you want a different polling interval,
+use the other constructor for `SystemClockTicker`:
+
+    return new SystemClockTicker(TimeUnit.MILLISECONDS.convert(number, unit), MY_POLLING_INTERVAL));
