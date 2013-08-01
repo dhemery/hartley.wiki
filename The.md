@@ -4,6 +4,23 @@ It is useful primarily in `if` statements:
     if(the(button, is(visible()))) { ... }
     if(the(page, title(), is("Login Page"))) { ... }
 
+### Polling
+
+By default, the `the()` method evaluates the condition immediately.
+
+You can insert a ticker into your expression
+to poll until
+either the condition is satisfied
+or the ticker expires:
+
+    if(the(button, eventually(), is(visible()))) { ... }
+    if(the(page, title(), within(10, SECONDS), is("Login Page))) { ... }
+
+If the condition is satisfied within the timeframe,
+`the()` returns `true`.
+If the ticker expires before the condition is satisfied,
+`the()` returns `false`.
+
 ### Why Bother?
 
 For many expressions,
@@ -17,7 +34,9 @@ There are three situations where I find `the()` more useful than a plain boolean
  * The subject has no single, expressively-named method to obtain the feature.
    The Hartley syntax allows me to _extend_ the subject
    beyond the language supplied by its interface.
+   (See the next section.)
  * I want to poll for the condition.
+   (See the previous section.)
  * The surrounding code uses Hartley-style expressions, and I want to match the style.
 
 ### Extending the Subject
@@ -66,23 +85,6 @@ I can use it in all of my other expressions:
     assertThat(button, is(visible()));
     waitUntil(button, is(visible()));
     when(button, is(visible())).click();
-
-### Polling
-
-By default, the `the()` method evaluates the condition immediately.
-
-You can insert a ticker into your expression
-to poll until
-either the condition is satisfied
-or the ticker expires:
-
-    if(the(button, eventually(), is(visible()))) { ... }
-    if(the(page, title(), within(10, SECONDS), is("Login Page))) { ... }
-
-If the condition is satisfied within the timeframe,
-`the()` returns `true`.
-If the ticker expires before the condition is satisfied,
-`the()` returns `false`.
 
 ### Hey Emery, why did you call it `the()`?
 
