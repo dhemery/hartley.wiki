@@ -45,7 +45,7 @@ Duplication.
 Yuck.
 
 **A better solution.**
-To solve this,
+To solve the common problem without duplication,
 I create a `Feature` object that encapsulates the compound feature.
 Then I write a factory method named `visible()` that yields the compound feature.
 Now I can use the factory method
