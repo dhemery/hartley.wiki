@@ -24,6 +24,8 @@ Note that by default `SystemClockTicker` polls every 1000 milliseconds.
 If you want a different polling interval,
 use the other constructor:
 
+public static Ticker within(long number, TimeUnit unit) {
     return new SystemClockTicker(TimeUnit.MILLISECONDS.convert(number, unit), MY_POLLING_INTERVAL));
+}
 
 Or you may use your own implementation of `Ticker` instead of `SystemClockTicker`.
