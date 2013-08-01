@@ -28,7 +28,7 @@ For each expression:
  * The feature being evaluated is the _title_ of the page.
  * The condition is satisfied if the title _is (equal to) "Login Page".
 
-### Shorthand for Boolean Features
+#### Shorthand for Boolean Features
 
 If the value of the feature is boolean,
 you can omit the criteria:
@@ -38,7 +38,7 @@ you can omit the criteria:
     waitUntil(button, is(visible()));
     when(button, is(visible()).click();
 
-#### Immediate and Polled Expressions
+### Immediate and Polled Expressions
 
 The `the()` and `assertThat()` methods,
 by default,
