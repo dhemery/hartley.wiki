@@ -1,4 +1,4 @@
 ````
 waitUntil(button, is(visible()));
-waitUntil(page, title(), is("Login Page");
+waitUntil(page, title(), is("Login Page"));
 ````
