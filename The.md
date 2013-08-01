@@ -29,15 +29,16 @@ the `the()` method offers little advantage over normal boolean expressions:
     if(button.isVisible()) { ... }
     if(page.title().equalTo("Login Page")) { ... }
 
-There are three situations where I find `the()` more useful than a plain boolean expression:
+There are three situations where `the()` is more useful than a plain boolean expression:
 
  * The subject has no single, expressively-named method to obtain the feature.
-   The Hartley syntax allows me to _extend_ the subject
+   The Hartley syntax allows you to _extend_ the subject
    beyond the language supplied by its interface.
    (See the next section.)
- * I want to poll for the condition.
+ * You want to poll for the condition.
    (See the previous section.)
- * The surrounding code uses Hartley-style expressions, and I want to match the style.
+ * The surrounding code uses Hartley-style expressions, and you want to match the style.
+   (See your surrounding code.)
 
 ### Extending the Subject
 
