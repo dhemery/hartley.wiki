@@ -15,7 +15,7 @@ public class Within {
 }
 ````
 
-You can then drop this factory method into your expressions:
+You can then call this factory method in your expressions:
 
     waitUntil(button, within(10, SECONDS), is(visible()));
 
