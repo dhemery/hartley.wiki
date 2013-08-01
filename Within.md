@@ -1,5 +1,6 @@
 To write expressions with timeframes other than the defaults,
-write a factory method called _within_.
+write a factory method to supply a `Ticker`.
+A good name for such a factory method is `within()`.
 Here is a simple implementation:
 
 ````
