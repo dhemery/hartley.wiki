@@ -4,6 +4,22 @@ It is useful primarily in `if` statements:
     if(the(button, is(visible()))) { ... }
     if(the(page, title(), is("Login Page"))) { ... }
 
+### Why Bother?
+
+For many expressions,
+the `the()` method offers little advantage over normal boolean expressions:
+
+    if(button.isVisible()) { ... }
+    if(page.title().equalTo("Login Page")) { ... }
+
+There are three situations where `the()` is more useful than a plain boolean expression:
+
+ * You want to [[poll the condition|The#polling]].
+ * The subject has no single, expressively-named method to obtain the feature.
+   The Hartley syntax allows you to [[_extend_ the subject|The#extending-the-subject]]
+   beyond the language supplied by its interface.
+ * The surrounding code uses Hartley-style expressions, and you want to match the style.
+
 ### Polling
 
 By default, the `the()` method evaluates the condition immediately.
@@ -20,22 +36,6 @@ If the condition is satisfied within the timeframe,
 `the()` returns `true`.
 If the ticker expires before the condition is satisfied,
 `the()` returns `false`.
-
-### Why Bother?
-
-For many expressions,
-the `the()` method offers little advantage over normal boolean expressions:
-
-    if(button.isVisible()) { ... }
-    if(page.title().equalTo("Login Page")) { ... }
-
-There are three situations where `the()` is more useful than a plain boolean expression:
-
- * The subject has no single, expressively-named method to obtain the feature.
-   The Hartley syntax allows you to [[_extend_ the subject|The#extending-the-subject]]
-   beyond the language supplied by its interface.
- * You want to [[poll the condition|The#polling]].
- * The surrounding code uses Hartley-style expressions, and you want to match the style.
 
 ### Extending the Subject
 
