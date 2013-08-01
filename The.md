@@ -22,6 +22,7 @@ There are three situations where I find `the()` more useful than a plain boolean
 
 ### Extending the Subject
 
+**A troublesome conditional.**
 Suppose we are testing a web application using WebDriver.
 We want to evaluate whether some HTML element is currently visible.
 We could simply ask the element whether it is visible:
@@ -32,7 +33,9 @@ We could simply ask the element whether it is visible:
 There is a common situation in which this statement gives us trouble.
 If the element is not currently present,
 `isVisible()` will throw an exception.
-We could guard against this by adding another clause to our expression:
+
+**A troublesome solution.**
+We could guard against the problem by adding another clause to our expression:
 
     if(element.isPresent() && element.isVisible()) { ... }
 
@@ -41,6 +44,7 @@ this solution would sprinkle this compound `&&` expression throughout our code.
 Duplication.
 Yuck.
 
+**A better solution.**
 To solve this,
 I create a `Feature` object that encapsulates the compound feature.
 Then I write a factory method named `visible()` that yields the compound feature.
