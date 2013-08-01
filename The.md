@@ -32,13 +32,10 @@ the `the()` method offers little advantage over normal boolean expressions:
 There are three situations where `the()` is more useful than a plain boolean expression:
 
  * The subject has no single, expressively-named method to obtain the feature.
-   The Hartley syntax allows you to _extend_ the subject
+   The Hartley syntax allows you to [_extend_ the subject](#extending-the-subject)
    beyond the language supplied by its interface.
-   (See the next section.)
- * You want to poll for the condition.
-   (See the previous section.)
+ * You want to [poll the condition](#polling).
  * The surrounding code uses Hartley-style expressions, and you want to match the style.
-   (See your surrounding code.)
 
 ### Extending the Subject
 
