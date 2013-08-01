@@ -1,52 +1,31 @@
 The Hartley library includes an domain specific language (DSL) for evaluating boolean conditions, and taking action depending on whether the conditions are satisfied.
-I designed this DSL to support common problems in test automation.
+I designed this DSL to make it easy to express the kinds of evaluations
+that I write over and over in test automation code.
 
-**Asserting that a condition is satisfied.**
+ * [Asserting](AssertThat) that a condition is satisfied
+ * [Evaluating](The) whether a condition is satisfied
+ * [Waiting until](WaitUntil) a condition is satisfied
+ * [Taking action when](When) a condition is satisfied
 
-> assertThat(subject, feature, criteria)
+**The parts of a condition.**
+You specify the condition in several parts:
 
-> assertThat(subject, boolean-feature)
+ 1. A **subject**, an object about which the expression will make an evaluation.
+ 2. The particular **feature** of the subject to evaluate.
+ 3. The **criteria** of satisfaction.
 
-**Evaluating whether a condition is satisfied.**
+For example:
 
-> the(subject, feature, criteria)
+    assertThat(page, title(), is("Login Page"));
+    if(the(page, title(), is("Login Page"))) { ... }
+    waitUntil(page, title(), is("Login Page"));
+    when(page, title(), is("Login Page)).close();
 
-> the(subject, boolean-feature)
+**Shorthand for boolean features.**
+If the value of the feature is boolean,
+you can omit the criteria:
 
-**Waiting until a condition is satisfied.**
-
-> waitUntil(subject, feature, criteria)
-
-> waitUntil(subject, boolean-feature)
-
-**Taking action when a condition is satisfied**
-
-> when(subject, feature, criteria).action()
-
-> when(subject, boolean-feature).action()
-
-> when(subject, feature, criteria, action)
-
-> when(subject, boolean-feature, action)
-
-**Specifying a timeframe for evaluating a condition**
-
-> assertThat(subject, feature, timeframe, criteria)
-
-> assertThat(subject, timeframe, boolean-feature)
-
-> the(subject, feature, timeframe, criteria)
-
-> the(subject, timeframe, boolean-feature)
-
-> waitUntil(subject, feature, timeframe, criteria)
-
-> waitUntil(subject, timeframe, boolean-feature)
-
-> when(subject, feature, timeframe, criteria).action()
-
-> when(subject, timeframe, boolean-feature).action()
-
-> when(subject, feature, timeframe, criteria, action)
-
-> when(subject, timeframe, boolean-feature, action)
+    assertThat(button, is(visible());
+    if(the(button, is(visible())) { ... }
+    waitUntil(button, is(visible()));
+    when(button, is(visible()).click();
