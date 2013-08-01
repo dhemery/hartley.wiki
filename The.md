@@ -33,7 +33,7 @@ We could simply ask the element whether it is visible:
 
 There is a common situation in which this statement gives us trouble.
 If the element is not currently present,
-`isVisible()` will throw an exception.
+`isVisible()` throws an exception.
 
 #### A Troublesome Solution
 
