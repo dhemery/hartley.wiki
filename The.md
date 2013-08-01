@@ -1,8 +1,8 @@
 The `the()` method returns `true` or `false` to indicate whether a condition is satisfied.
 It is useful primarily in `if` statements:
 
-   if(the(button, is(visible()))) { ... }
-   if(the(page, title(), is("Login Page"))) { ... }
+    if(the(button, is(visible()))) { ... }
+    if(the(page, title(), is("Login Page"))) { ... }
 
 ### Polling
 
