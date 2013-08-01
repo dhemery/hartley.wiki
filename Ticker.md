@@ -1,0 +1,1 @@
+A `Ticker` controls polling.
