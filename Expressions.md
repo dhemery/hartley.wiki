@@ -2,10 +2,10 @@ The Hartley library includes an domain specific language (DSL) for evaluating bo
 I designed this DSL to make it easy to express the kinds of evaluations
 that I write over and over in test automation code.
 
- * [Asserting](AssertThat) that a condition is satisfied
- * [Evaluating](The) whether a condition is satisfied
- * [Waiting until](WaitUntil) a condition is satisfied
- * [Taking action when](When) a condition is satisfied
+ * [Assert that](AssertThat) a condition is satisfied
+ * [Evaluate](The) whether a condition is satisfied
+ * [Wait until](WaitUntil) a condition is satisfied
+ * [Take action when](When) a condition is satisfied
 
 ### Parts of a Condition
 
