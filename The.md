@@ -9,8 +9,8 @@ It is useful primarily in `if` statements:
 For many expressions,
 the `the()` method offers little advantage over normal boolean expressions:
 
-   if(button.isVisible()) { ... }
-   if(page.title().equalTo("Login Page")) { ... }
+    if(button.isVisible()) { ... }
+    if(page.title().equalTo("Login Page")) { ... }
 
 There are three situations where I find `the()` more useful than a plain boolean expression:
 
