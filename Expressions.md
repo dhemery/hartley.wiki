@@ -3,7 +3,7 @@ I designed this DSL to make it easy to express the kinds of evaluations
 that I write over and over in test automation code.
 
  * [Assert that](AssertThat) a condition is satisfied
- * [Evaluate](The) whether a condition is satisfied
+ * [Evaluate whether](The) a condition is satisfied
  * [Wait until](WaitUntil) a condition is satisfied
  * [Take action when](When) a condition is satisfied
 
