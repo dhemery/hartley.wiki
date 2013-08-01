@@ -23,6 +23,7 @@ There are three situations where I find `the()` more useful than a plain boolean
 ### Extending the Subject
 
 **A troublesome conditional.**
+
 Suppose we are testing a web application using WebDriver.
 We want to evaluate whether some HTML element is currently visible.
 We could simply ask the element whether it is visible:
@@ -35,6 +36,7 @@ If the element is not currently present,
 `isVisible()` will throw an exception.
 
 **A troublesome solution.**
+
 We could guard against the problem by adding another clause to our expression:
 
     if(element.isPresent() && element.isVisible()) { ... }
@@ -45,6 +47,7 @@ Duplication.
 Yuck.
 
 **A better solution.**
+
 To solve the common problem without duplication,
 I create a `Feature` object that encapsulates the compound feature.
 Then I write a factory method named `visible()` that yields the compound feature.
@@ -55,6 +58,7 @@ in conditional statements:
     if(the(button, is(visible()))) { ... }
 
 **Bonus benefits.**
+
 Now that I have the compound feature object
 and the nicely named factory method,
 I can use it in all of my other expressions:
@@ -88,7 +92,8 @@ Primarily I wanted a name that would read nicely:
  * In conditional statements such as `if` and `while`
  * In the context of a wide range of subjects, features, and criteria.
 
-**A rejected alternative.**
+#### A rejected alternative
+
 I considered `valueOf()`.
 This reads nicely when the condition
 is expressed as _subject, feature, criteria_:
@@ -105,6 +110,7 @@ in the most of the hundreds of expressions where I want a boolean result,
 `the()` reads perfectly.
 
 **Awkward plural subjects.**
+
 The one drawback I've encountered is when the subject is plural:
 Here is an awkward phrasing:
 
