@@ -57,7 +57,7 @@ in conditional statements:
 
     if(the(button, is(visible()))) { ... }
 
-#### Bonus Benefits
+#### Bonus!
 
 Now that I have the compound feature object
 and the nicely named factory method,
