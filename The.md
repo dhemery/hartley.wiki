@@ -88,7 +88,7 @@ Primarily I wanted a name that would read nicely:
  * In conditional statements such as `if` and `while`
  * In the context of a wide range of subjects, features, and criteria.
 
-**Alternative: `valueOf()`.**
+**A rejected alternative.**
 I considered `valueOf()`.
 This reads nicely when the condition
 is expressed as _subject, feature, criteria_:
@@ -104,7 +104,7 @@ So far,
 in the most of the hundreds of expressions where I want a boolean result,
 `the()` reads perfectly.
 
-**Awkward plural subjects.***
+**Awkward plural subjects.**
 The one drawback I've encountered is when the subject is plural:
 Here is an awkward phrasing:
 
