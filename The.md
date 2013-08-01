@@ -33,7 +33,7 @@ I considered `valueOf()`.
 This reads nicely when the condition
 is expressed as _subject, feature, criteria_:
 
-   if(valueOf(page, title(), is("Login Page"))) { ... }
+    if(valueOf(page, title(), is("Login Page"))) { ... }
 
 But it reads poorly
 when the condition is expressed as _subject, boolean-feature_:
