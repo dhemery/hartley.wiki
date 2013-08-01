@@ -7,7 +7,8 @@ that I write over and over in test automation code.
  * [Waiting until](WaitUntil) a condition is satisfied
  * [Taking action when](When) a condition is satisfied
 
-**The parts of a condition.**
+## Parts of a Condition
+
 You specify the condition in several parts:
 
  1. A **subject**, an object about which the expression will make an evaluation.
@@ -21,7 +22,14 @@ For example:
     waitUntil(page, title(), is("Login Page"));
     when(page, title(), is("Login Page)).close();
 
-**Shorthand for boolean features.**
+For each expression:
+
+ * The subject is _page_.
+ * The feature being evaluated is the _title_ of the page.
+ * The condition is satisfied if the title _is (equal to) "Login Page".
+
+## Shorthand for Boolean Features
+
 If the value of the feature is boolean,
 you can omit the criteria:
 
