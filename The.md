@@ -7,7 +7,7 @@ It is useful primarily in `if` statements:
 ### Why Bother?
 
 For many expressions,
-the `the()` method offers little advantage over normal boolean expressions:
+the `the()` method offers little advantage over plain boolean expressions:
 
     if(button.isVisible()) { ... }
     if(page.title().equals("Login Page")) { ... }
