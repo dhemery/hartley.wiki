@@ -20,6 +20,8 @@ You can then call this factory method in your expressions:
 
     waitUntil(button, within(10, SECONDS), is(visible()));
 
+### Specifying the Polling Interval
+
 Note that by default `SystemClockTicker` polls every 1000 milliseconds.
 If you want a different polling interval,
 use the other constructor:
@@ -30,4 +32,7 @@ public static Ticker within(long number, TimeUnit unit) {
 }
 ````
 
-Or you may use your own implementation of `Ticker` instead of `SystemClockTicker`.
+### Implement Ticker
+
+If `SystemClockTicker` does not suit your needs,
+you may use your own implementation of `Ticker`.
