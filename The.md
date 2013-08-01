@@ -41,34 +41,34 @@ If the ticker expires before the condition is satisfied,
 
 #### A Troublesome Conditional
 
-Suppose we are testing a web application using WebDriver.
-We want to evaluate whether some HTML element is currently visible.
-We could simply ask the element whether it is visible:
+Suppose you are testing a web application using WebDriver.
+You want to evaluate whether some HTML element is currently visible.
+You could simply ask the element whether it is visible:
 
     WebElement element = ...;
     if(element.isVisible()) { ... }
 
-There is a common situation in which this statement gives us trouble.
+There is a common situation in which this statement causes trouble.
 If the element is not currently present,
 `isVisible()` throws an exception.
 
 #### A Troublesome Solution
 
-We could guard against the problem by adding another clause to our expression:
+You could guard against the problem by adding another clause to the expression:
 
     if(element.isPresent() && element.isVisible()) { ... }
 
 Because this situation is so common,
-this solution would sprinkle this compound `&&` expression throughout our code.
+this solution would sprinkle this compound `&&` expression throughout your code.
 Duplication.
 Yuck.
 
 #### A Better Solution
 
 To solve the common problem without duplication,
-I create a `Feature` object that encapsulates the compound feature.
-Then I write a factory method named `visible()` that yields the compound feature.
-Now I can use the factory method
+create a `Feature` object that encapsulates the compound feature.
+Then write a factory method named `visible()` that yields the compound feature.
+Now you can use the factory method
 (which yields a nice, safe test for visibility)
 in conditional statements:
 
@@ -76,9 +76,9 @@ in conditional statements:
 
 #### Bonus!
 
-Now that I have the compound feature object
-and the nicely named factory method,
-I can use it in all of my other expressions:
+Now that you have a nicely named factory method
+that yields the compound feature object,
+you can use it in other expressions:
 
     assertThat(button, is(visible()));
     waitUntil(button, is(visible()));
