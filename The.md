@@ -106,7 +106,7 @@ when the condition is expressed as _subject, boolean-feature_:
     if(valueOf(button, is(visible()))) { ... }
 
 So far,
-in the most of the hundreds of expressions where I want a boolean result,
+in most of the hundreds of expressions where I want a boolean result,
 `the()` reads perfectly.
 
 #### One Drawback: Plural Subjects
