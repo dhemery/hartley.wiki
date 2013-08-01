@@ -54,6 +54,15 @@ in conditional statements:
 
     if(the(button, is(visible()))) { ... }
 
+**Bonus benefits.**
+Now that I have the compound feature object
+and the nicely named factory method,
+I can use it in all of my other expressions:
+
+    assertThat(button, is(visible()));
+    waitUntil(button, is(visible()));
+    when(button, is(visible())).click();
+
 ### Polling
 
 By default, the `the()` method evaluates the condition immediately.
