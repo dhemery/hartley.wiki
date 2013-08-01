@@ -100,5 +100,14 @@ when the condition is expressed as _subject, boolean-feature_:
     if(valueOf(button, is(visible()))) { ... }
 
 So far,
-in the hundreds of expressions where I want a boolean result,
+in the most of the hundreds of expressions where I want a boolean result,
 `the()` reads perfectly.
+
+The one drawback I've encountered is when the subject is plural:
+Here is an awkward phrasing:
+
+    if(the(documents, size(), is(3))) { ... }
+
+If I rename the subject to make it singular, this reads better:
+
+    if(the(documentSet, size(), is(3))) { ... }
