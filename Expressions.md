@@ -83,7 +83,7 @@ So these two expressions are equivalent:
 To specify a different timeframe,
 write a nicely named factory method that produces a ticker,
 and call that in your expression.
-A good name for the factory method is `within()`:
+A good name for the factory method is _within_:
 
     waitUntil(button, within(10, SECONDS), is(visible()));
     waitUntil(page, title(), within(10, SECONDS), is("Login Page"));
