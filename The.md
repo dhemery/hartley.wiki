@@ -10,7 +10,7 @@ For many expressions,
 the `the()` method offers little advantage over normal boolean expressions:
 
     if(button.isVisible()) { ... }
-    if(page.title().equalTo("Login Page")) { ... }
+    if(page.title().equals("Login Page")) { ... }
 
 There are three situations where `the()` is more useful than a plain boolean expression:
 
