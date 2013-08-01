@@ -4,6 +4,52 @@ It is useful primarily in `if` statements:
     if(the(button, is(visible()))) { ... }
     if(the(page, title(), is("Login Page"))) { ... }
 
+### Why Bother?
+
+For many expressions,
+the `the()` method offers little advantage over normal boolean expressions:
+
+   if(button.isVisible()) { ... }
+   if(page.title().equalTo("Login Page")) { ... }
+
+There are three situations where I find `the()` more useful than a plain boolean expression:
+
+ * The subject has no single, expressively-named method to obtain the feature.
+   The Hartley syntax allows me to _extend_ the subject
+   beyond the language supplied by its interface.
+ * I want to poll for the condition.
+ * The surrounding code uses Hartley-style expressions, and I want to match the style.
+
+### Extending the Subject
+
+Suppose we are testing a web application using WebDriver.
+We want to evaluate whether some HTML element is currently visible.
+We could simply ask the element whether it is visible:
+
+    WebElement element = ...;
+    if(element.isVisible()) { ... }
+
+There is a common situation in which this statement gives us trouble.
+If the element is not currently present,
+`isVisible()` will throw an exception.
+We could guard against this by adding another clause to our expression:
+
+    if(element.isPresent() && element.isVisible()) { ... }
+
+Because this situation is so common,
+this solution would sprinkle this compound `&&` expression throughout our code.
+Duplication.
+Yuck.
+
+To solve this,
+I create a `Feature` object that encapsulates the compound feature.
+Then I write a factory method named `visible()` that yields the compound feature.
+Now I can use the factory method
+(which yields a nice, safe test for visibility)
+in conditional statements:
+
+    if(the(button, is(visible()))) { ... }
+
 ### Polling
 
 By default, the `the()` method evaluates the condition immediately.
