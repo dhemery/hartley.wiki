@@ -12,7 +12,7 @@ especially in assertions:
 A `Feature` is an object that retrieves some value from (or about) its subject.
 In the terminology of functional programming
 (which I wish I had used when I named this thing),
-a Hartley feature is a _funciton_ from one type to another.
+a Hartley feature is a _function_ from one type to another.
 In Hartley expressions,
 a feature is a function from the _subject_ of the expression
 to some other type.
