@@ -16,7 +16,7 @@ As a result, the example above is functionally equivalent to:
 
 In expressions like these,
 the feature often reads exactly like a matcher.
-See [[FeaturesVersusMatchers|Features versus Matchers]] for further information.
+See [[Features versus Matchers|FeaturesVersusMatchers]] for further information.
 
 ### An Example of a Boolean Feature
 
@@ -34,5 +34,4 @@ See [[FeaturesVersusMatchers|Features versus Matchers]] for further information.
             return new Visible();
         }
     }
-
 
