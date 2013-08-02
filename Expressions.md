@@ -20,16 +20,16 @@ Example expressions:
 ### Additional Details about the Syntax
 
   - You express each condition
-    [[PartsOfACondition|in terms of parts]]:
+    [[in terms of parts|ConditionSyntax]]:
     subject, feature, and criteria.
-  - You can opitionally [[SpecifyingTimeframes|specify a timeframe]]
+  - You can opitionally specify a [[timeframe]]
     over which to evaluate the condition.
   - If [[BooleanFeature|the feature yields a boolean value]],
     you may omit the criteria from the expression.
   - You typically supply
     the [[feature]], [[timeframe]], and [[criteria]].
     (and sometimes the [[subject]])
-    by calling [[FactoryMethods|factory methods]]
+    by calling [[factory methods|FactoryMethods]]
     whose names are specifically chosen
     to make them read nicely in the expressions.
 
@@ -49,7 +49,7 @@ or a poll timer expires.
 
 By default,
 the `waitUntil()` and `when()` methods
-each use a [[Ticker]] object
+each use a [[ticker]]
 obtained by calling the user-defined `eventually()` method.
 You implement the `eventually()` method
 to provide an appropriate default ticker
@@ -57,4 +57,4 @@ for the polled expressions.
 
 You can specify a timeframe
 by supplying a ticker
-in the [[ConditionSyntax|timeframe slot of your expression]].
+in the [[timeframe]] slot of your expression.
