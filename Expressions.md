@@ -1,17 +1,20 @@
-The Hartley library includes an domain specific language (DSL) for evaluating boolean conditions, and taking action depending on whether the conditions are satisfied.
-I designed this DSL to make it easy to express the kinds of evaluations
+The Hartley library includes a domain specific language (DSL)
+for evaluating boolean conditions,
+and taking action depending on whether the conditions are satisfied.
+I designed this DSL
+to make it easy to express the kinds of evaluations
 that I write over and over in test automation code.
 
- * [Assert that](AssertThat) a condition is satisfied
- * [Evaluate whether](The) a condition is satisfied
- * [Wait until](WaitUntil) a condition is satisfied
- * [Take action when](When) a condition is satisfied
+ * [[Assert that|AssertThat]] a condition is satisfied
+ * [[Evaluate whether|The]] a condition is satisfied
+ * [[Wait until|WaitUntil]] a condition is satisfied
+ * [[Take action when|When]] a condition is satisfied
 
 ### Parts of a Condition
 
 You specify the condition in several parts:
 
- 1. A **subject**, an object about which the expression will make an evaluation.
+ 1. The **subject** about which the expression will make an evaluation.
  2. The particular **feature** of the subject to evaluate.
  3. The **criteria** of satisfaction.
 
@@ -26,7 +29,7 @@ For each expression:
 
  * The subject is _page_.
  * The feature being evaluated is the _title_ of the page.
- * The condition is satisfied if the title _is (equal to) "Login Page".
+ * The condition is satisfied if the title _is (equal to) "Login Page"._
 
 #### Shorthand for Boolean Features
 
@@ -40,29 +43,31 @@ you can omit the criteria:
 
 ### Immediate and Polled Expressions
 
-The `the()` and `assertThat()` methods,
-by default,
+By default,
+the `the()` and `assertThat()` methods
 evaluate their conditions immediately,
 without polling.
-In Hartley terminology, these are called _immediate_ expressions.
+In Hartley terminology,
+these are called _immediate_ expressions.
 
 The `waitUntil()` and `when()` methods
 form _polled_ expressions.
-Each _polls_ the condition until either it is satisfied
+Each _polls_ until either the condition is satisfied
 or a poll timer expires.
 
 By default,
 the `waitUntil()` and `when()` methods
 each use a [[Ticker]] object
-obtained by calling the `eventually()` method
-which you implement
-to provide an appropriate default ticker.
+obtained by calling the user-defined `eventually()` method.
+You implement the `eventually()` method
+to provide an appropriate default ticker
+for the polled expressions.
 
 ### Specifying Timeframes
 
 You can specify a _timeframe_ for each style of expression
 by inserting a [[Ticker]] into the expression.
-There are two general forms,
+There are two general forms of expressions with timeframes,
 one for boolean features
 and one for other kinds of features:
 
