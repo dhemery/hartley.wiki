@@ -24,7 +24,7 @@ Example expressions:
     subject, feature, and criteria.
   - You can opitionally specify a [[timeframe]]
     over which to evaluate the condition.
-  - If [[BooleanFeature|the feature yields a boolean value]],
+  - If [[the feature yields a boolean value|BooleanFeature]],
     you may omit the criteria from the expression.
   - You typically supply
     the [[feature]], [[timeframe]], and [[criteria]].
