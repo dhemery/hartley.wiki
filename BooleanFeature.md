@@ -1,7 +1,7 @@
 A _boolean feature_ is a feature that yields a boolean value.
 That is, it implements `Feature<S,Boolean>`,
 where S is the type of the subject.
-See [[below|BooleanFeatures#an-example-of-a-boolean-feature]] for an example.
+See [[below|BooleanFeature#an-example-of-a-boolean-feature]] for an example.
 
 An expression that uses a boolean feature
 can optionally omit the criteria:
