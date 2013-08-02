@@ -28,14 +28,14 @@ You specify the condition in several parts:
 
 For example, in the expression:
 
-    assertThat(page, title(), within(10, SECONDS), is("Login Page"));
+    assertThat(page, title(), eventually(), is("Login Page"));
 
 These are the parts:
 
  * The subject is _page_.
  * The feature being evaluated is the _title_ of the page.
- * The timeframe is _within ten seconds._
- * The condition is satisfied if the title _is (equal to) "Login Page"._
+ * The timeframe is _eventually_ (a default timeframe established by your code).
+ * The condition is satisfied if the title _is (equal to) "Login Page"_ within the default timeframe.
 
 #### Shorthand for Boolean Features
 
