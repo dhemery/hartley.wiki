@@ -10,6 +10,13 @@ that I write over and over in test automation code.
  * [[Wait until|WaitUntil]] a condition is satisfied
  * [[Take action when|When]] a condition is satisfied
 
+Example expressions:
+
+    assertThat(page, title(), eventually(), is("Login Page"));
+    if(the(page, title(), is("Login Page"))) { ... }
+    waitUntil(loginPage, is(loaded()));
+    when(loginPage, is(loaded(), submitCredentials(USERNAME, PASSWORD));
+
 ### Parts of a Condition
 
 You specify the condition in several parts:
@@ -17,18 +24,17 @@ You specify the condition in several parts:
  1. The **subject** about which the expression will make an evaluation.
  2. The particular **feature** of the subject to evaluate.
  3. The **criteria** of satisfaction.
+ 4. An _optional_ **timeframe** over which to evaluate the condition.
 
-For example:
+For example, in the expression:
 
-    assertThat(page, title(), is("Login Page"));
-    if(the(page, title(), is("Login Page"))) { ... }
-    waitUntil(page, title(), is("Login Page"));
-    when(page, title(), is("Login Page)).close();
+    assertThat(page, title(), within(10, SECONDS), is("Login Page"));
 
-For each expression:
+These are the parts:
 
  * The subject is _page_.
  * The feature being evaluated is the _title_ of the page.
+ * The timeframe is _within ten seconds._
  * The condition is satisfied if the title _is (equal to) "Login Page"._
 
 #### Shorthand for Boolean Features
