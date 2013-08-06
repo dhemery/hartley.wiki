@@ -2,7 +2,7 @@ An _immediate_ expression evaluates its condition immediately,
 without [[polling|PolledExpressions]].
 
 Of the four styles of expressions,
-only _[[assertThat()]_ and _[[the()]]_
+only _[[assertThat()]]_ and _[[the()]]_
 have immediate forms.
 Each of these expressions
 evaluates the condition immediately,
