@@ -1,5 +1,5 @@
-A _polled_ expression
-polls until either the condition is satisfied
+A _polled_ expression repeatedly evaluates its condition
+until either the condition is satisfied
 or a poll timer expires.
 
 The _[[waitUntil()|WaitUntil]]_ and _[[when()|When]]_ expressions
@@ -8,59 +8,42 @@ are always polled.
     waitUntil(page, is(loaded())); // Polls until satisfied or timeout
     when(page, is(loaded())).close(); // Polls until satisfied or timeout
 
+By default,
+the _[[waitUntil()|WaitUntil]]_ and _[[when()|When]]_ expressions
+use the [[default timeframe|Timeframe#default-timeframe]].
+
+You may [[specify a timeframe|Timeframe#specifying-a-timeframe]]
+for these expressions:
+
+    waitUntil(page, within(10, SECONDS), is(loaded())); // Time out after 10 seconds
+    when(page, within(3, SECONDS), is(loaded())).close(); // Time out after 10 seconds
+
 The _[[assertThat()|AssertThat]]_ and _[[the()|The]]_ expressions
 are polled
-only if they [[specify a timeframe|PolledExpressions#specifying-a-timeframe]].
+only if they [[specify a timeframe|Timeframe#specifying-a-timeframe]].
 
-### Default Timeframe
+    assertThat(page, is(loaded())); // Not polled
+    assertThat(page, eventually(), is(loaded())); // Polled
 
-By default,
-the _waitUntil()_ and _when()_ methods
-each use a default timeframe
-obtained by calling the user-defined _[[eventually()|Eventually]]_ method.
-You implement the _eventually()_ method
-to provide an appropriate default [[ticker]]
-for the polled expressions.
+### Satisfaction
 
-    waitUntil(page, is(loaded())); // Implicitly uses the default timeframe
-    when(page, is(loaded())).close(); // Implicitly uses the default timeframe
+If a condition is satisfied during a poll,
+the result depends on the expression method:
 
-### Specifying a Timeframe
+  - _assertThat()_ returns, and execution continues with the subsequent statement.
+  - _the()_ returns `true`.
+  - _waitUntil()_ returns, and execution continues with the subsequent statement.
+  - _when()_ either calls the supplied [[action]] or returns its [[subject]].
 
-You can specify a timeframe
-by supplying a [[ticker]]
-in the [[timeframe]] slot of your expression.
+### Timeout
 
-If you insert a timeframe into an _assertThat()_ or _the()_ method,
-the expression becomes polled instead of immediate:
+If the timeframe expires before the condition is satisfied,
+the result depends on the expression method:
 
-    assertThat(page, eventually(), is(loaded())); // Polls until satisfied or timeout
-    if(the(page, eventually(), is(loaded()))) { ... } // Polls until satisfied or timeout
+  - _the()_ returns `false`.
+  - Other expressions throw a `PollTimeoutException`
+    that describes the condition.
 
-You can use a timeframe other than the default
-by inserting your own timeframe into the expression:
+### See Also
 
-    waitUntil(page, within(10, SECONDS), is(loaded()));
-
-**Note** that Hartley does not currently
-include a _within()_ method,
-but you can easily [[create one yourself|Within]].
-
-### Omit _eventually()_ in _waitUntil()_ and _when()_ Expressions
-
-In _waitUntil()_ and _when()_ expressions,
-_eventually()_ is unnecessary.
-
-These two expressions are equivalent:
-
-    waitUntil(page, is(loaded())); // Implicitly uses the default timeframe
-    waitUntil(page, eventually(), is(loaded())); // Explicitly uses the default timeframe
-
-As are these two:
-
-    when(page, is(loaded())).close(); // Implicitly uses the default timeframe
-    when(page, eventually(), is(loaded())).close(); // Explicitly uses the default timeframe
-
-In general,
-omit _eventually()_ in these expressions.
-
+  - [[Timeframe]]
