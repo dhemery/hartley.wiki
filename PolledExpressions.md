@@ -1,6 +1,6 @@
 A _polled_ expression repeatedly evaluates its condition
-until either the condition is satisfied
-or a poll timer expires.
+until either the condition is [[satisfied|PolledExpressions#satisfaction]]
+or the [[poll timer expires|PolledExpressions#timeout]].
 
 _[[waitUntil()|WaitUntil]]_ and _[[when()|When]]_ expressions
 are always polled.
@@ -31,7 +31,7 @@ If a condition is satisfied during a poll,
 the result depends on the expression method:
 
   - _assertThat()_ returns, and execution continues with the subsequent statement.
-  - _the()_ returns `true`.
+  - _the()_ returns _true_.
   - _waitUntil()_ returns, and execution continues with the subsequent statement.
   - _when()_ either calls the supplied [[action]] or returns its [[subject]].
 
@@ -40,10 +40,12 @@ the result depends on the expression method:
 If the timeframe expires before the condition is satisfied,
 the result depends on the expression method:
 
-  - _the()_ returns `false`.
-  - Other expressions throw a `PollTimeoutException`
-    that describes the condition.
+  - _the()_ returns _false_.
+  - Each other expression method
+    throws a `PollTimeoutException`
+    that describes the unsatisfied condition.
 
 ### See Also
 
   - [[Timeframe]]
+  - [[_waitUntil()_ versus polled _asserThat()_|WaitUntilVersusPolledAssertions]]
