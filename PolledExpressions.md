@@ -16,13 +16,13 @@ only if they [[specify a timeframe|PolledExpressions#specifying-a-timeframe]].
 
 By default,
 the _waitUntil()_ and _when()_ methods
-default timeframe
+each use a default timeframe
 obtained by calling the user-defined _[[eventually()|Eventually]]_ method.
 You implement the _eventually()_ method
 to provide an appropriate default [[ticker]]
 for the polled expressions.
 
-    waitUntil(page, is(loaded())); // Implicitly usesthe default timeframe
+    waitUntil(page, is(loaded())); // Implicitly uses the default timeframe
     when(page, is(loaded())).close(); // Implicitly uses the default timeframe
 
 ### Specifying a Timeframe
@@ -42,7 +42,7 @@ by inserting your own timeframe into the expression:
 
     waitUntil(page, within(10, SECONDS), is(loaded()));
 
-Note that Hartley does not currently
+**Note** that Hartley does not currently
 include a _within()_ method,
 but you can easily [[create one yourself|Within]].
 

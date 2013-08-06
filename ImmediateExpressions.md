@@ -15,6 +15,6 @@ without polling:
 
 ### See Also
 
-You can create a polled _assertThat()_ or _the()_ expression
+You can create a [[polled|PolledExpressions]] _assertThat()_ or _the()_ expression
 by inserting a [[timeframe]] into the expression.
 
