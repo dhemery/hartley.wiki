@@ -41,7 +41,7 @@ you may omit the criteria from the expression.
 **Polled and immediate expressions.**
 Each expression is either
 an _[[immediate expression|ImmediateExpressions]]_
-or a _[[polled expressions|PolledExpression]]._
+or a _[[polled expression|PolledExpressions]]._
 A polled expression polls the condition
 -- that is, it evaluates the condition repeatedly --
 until either the condition is satisfied
