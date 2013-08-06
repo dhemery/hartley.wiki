@@ -19,15 +19,14 @@ Example expressions:
 
 ### Additional Details about the Syntax
 
+**Parts of a condition.**
 You express each condition
 [[in terms of parts|ConditionSyntax]]:
 subject, feature, and criteria.
 You can opitionally specify a [[timeframe]]
 over which to evaluate the condition.
 
-If [[the feature yields a boolean value|BooleanFeature]],
-you may omit the criteria from the expression.
-
+**Factory methods.**
 You typically supply
 the [[feature]], [[timeframe]], and [[criteria]].
 (and sometimes the [[subject]])
@@ -35,6 +34,11 @@ by calling [[factory methods|FactoryMethods]]
 whose names are specifically chosen
 to make them read nicely in the expressions.
 
+**Shorthand for boolean features.**
+If [[the feature yields a boolean value|BooleanFeature]],
+you may omit the criteria from the expression.
+
+**Polled and immediate expressions.**
 Each expression is either
 an _[[immediate expression|ImmediateExpressions]]_
 or a _[[polled expressions|PolledExpressions]]._
@@ -45,6 +49,7 @@ A polled expression polls the condition
 until either the condition is satisfied
 or a timer expires.
 
+**Explicit and default timeframes.**
 You can explicitly specify a timeframe
 for each style of expression.
 Each style of expression has a default timeframe
