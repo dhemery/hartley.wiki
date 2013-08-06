@@ -19,19 +19,36 @@ Example expressions:
 
 ### Additional Details about the Syntax
 
-  - You express each condition
-    [[in terms of parts|ConditionSyntax]]:
-    subject, feature, and criteria.
-  - You can opitionally specify a [[timeframe]]
-    over which to evaluate the condition.
-  - If [[the feature yields a boolean value|BooleanFeature]],
-    you may omit the criteria from the expression.
-  - You typically supply
-    the [[feature]], [[timeframe]], and [[criteria]].
-    (and sometimes the [[subject]])
-    by calling [[factory methods|FactoryMethods]]
-    whose names are specifically chosen
-    to make them read nicely in the expressions.
+You express each condition
+[[in terms of parts|ConditionSyntax]]:
+subject, feature, and criteria.
+You can opitionally specify a [[timeframe]]
+over which to evaluate the condition.
+
+If [[the feature yields a boolean value|BooleanFeature]],
+you may omit the criteria from the expression.
+
+You typically supply
+the [[feature]], [[timeframe]], and [[criteria]].
+(and sometimes the [[subject]])
+by calling [[factory methods|FactoryMethods]]
+whose names are specifically chosen
+to make them read nicely in the expressions.
+
+Each expression is either
+an _[[immediate expression|ImmediateExpressions]]_
+or a _[[polled expressions|PolledExpressions]]._
+An immediate expression evaluates the condition immediately,
+without polling.
+A polled expression polls the condition
+-- that is, it evaluates the condition repeatedly --
+until either the condition is satisfied
+or a timer expires.
+
+You can explicitly specify a timeframe
+for each style of expression.
+Each style of expression has a default timeframe
+that it uses if you do not specify a timeframe.
 
 ### Immediate and Polled Expressions
 
@@ -47,6 +64,18 @@ form _polled_ expressions.
 Each _polls_ until either the condition is satisfied
 or a poll timer expires.
 
+See 
+    if(the(page, is(loaded())) { ... } // Evaluates immediately
+    assertThat(page, is(loaded())); // Evaluates immediately
+
+The `waitUntil()` and `when()` methods
+form _polled_ expressions.
+Each _polls_ until either the condition is satisfied
+or a poll timer expires.
+
+    waitUntil(page, is(loaded())); // Polls until satisfied or timeout
+    when(page, is(loaded())).close(); // Polls until satisfied or timeout
+
 By default,
 the `waitUntil()` and `when()` methods
 each use a [[ticker]]
@@ -54,6 +83,16 @@ obtained by calling the user-defined `eventually()` method.
 You implement the `eventually()` method
 to provide an appropriate default ticker
 for the polled expressions.
+
+These two expressions are equivalent:
+
+    waitUntil(page, is(loaded())); // Implicitly uses the default timeframe
+    waitUntil(page, eventually(), is(loaded())); // Explicitly uses the default timeframe
+
+And these two expressions are equivalent:
+
+    when(page, is(loaded())).close(); // Implicitly uses the default timeframe
+    when(page, eventually(), is(loaded())).close(); // Explicitly uses the default timeframe
 
 You can specify a timeframe
 by supplying a ticker
