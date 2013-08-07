@@ -1,13 +1,13 @@
 ## Waits Versus Polled Assertions
 
 The _[[waitUntil()|WaitUntil]]_ method
-and the polled version of the _[[asserThat()|AssertThat]]_ method
+and the polled version of the _[[assertThat()|AssertThat]]_ method
 have identical effects:
 
     waitUntil(page, within(10, SECONDS), is(loaded()));
     assertThat(page, within(10, SECONDS), is(loaded()));
 
-Each polls its condition
+Each method polls its condition
 until either it is satisfied or the poll timer expires.
 If the condition is satisfied,
 execution continues with the next statement in the code.
