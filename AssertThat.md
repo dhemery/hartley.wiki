@@ -1,4 +1,4 @@
-The `assertThat()` method evaluates a condition
+The _assertThat()_ method evaluates a condition
 and throws an exception if the condition is not satisfied.
 
 ### Immediate Assertions
@@ -17,8 +17,9 @@ At first blush,
 the second form
 (with the boolean feature as the second parameter)
 looks an awful lot like a Hamcrest assertion.
-The differences are in the parameters
-and in what happens inside the assertion method:
+[[The differences|FeaturesVersusMatchers]] are in the parameters
+and in what happens inside the assertion method.
+
 
   - The second parameter to a Hamcrest assertion is a `Matcher`.
     A matcher's job is to quickly determine whether its subject
