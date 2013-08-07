@@ -1,4 +1,4 @@
-## Waits Versus Polled Assertions
+### Waits Versus Polled Assertions
 
 The _[[waitUntil()|WaitUntil]]_ method
 and the polled version of the _[[assertThat()|AssertThat]]_ method
@@ -45,7 +45,7 @@ If your intention is to
 _wait for some precondition before proceeding with the test_,
 use a _waitUntil()_ expression.
 
-## Omit _eventually()_ in _waitUntil()_ and _when()_ Expressions
+### Omit _eventually()_ in _waitUntil()_ and _when()_ Expressions
 
 In _waitUntil()_ and _when()_ expressions,
 _eventually()_ is unnecessary.
