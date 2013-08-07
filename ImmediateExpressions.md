@@ -1,10 +1,10 @@
 An _immediate_ expression evaluates its condition immediately,
 without [[polling|PolledExpressions]].
 
-Of the four styles of expressions,
+Of the four expression methods,
 only _[[assertThat()|AssertThat]]_ and _[[the()|The]]_
 have immediate forms.
-Each of these expressions
+Each of these expression methods
 evaluates the condition immediately,
 without polling:
 
@@ -15,6 +15,7 @@ without polling:
 
 ### See Also
 
-You can create a [[polled|PolledExpressions]] _assertThat()_ or _the()_ expression
-by inserting a [[timeframe]] into the expression.
+  - [[Polled Expressions|PolledExpressions]]
+    shows how to create a _assertThat()_ or _the()_ expression
+    by inserting a [[timeframe]] into the expression.
 

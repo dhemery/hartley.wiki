@@ -1,5 +1,5 @@
-The `the()` method returns `true` or `false` to indicate whether a condition is satisfied.
-It is useful primarily in `if` statements:
+The _the()_ method returns _true_ or _false_ to indicate whether a condition is satisfied.
+It is useful primarily in _if_ statements:
 
     if(the(button, is(visible()))) { ... }
     if(the(page, title(), is("Login Page"))) { ... }
@@ -7,12 +7,12 @@ It is useful primarily in `if` statements:
 ### Why Bother?
 
 For many expressions,
-the `the()` method offers little advantage over plain boolean expressions:
+the _the()_ method offers little advantage over plain boolean expressions:
 
     if(button.isVisible()) { ... }
     if(page.title().equals("Login Page")) { ... }
 
-There are three situations where `the()` is more useful than a plain boolean expression:
+There are three situations where _the()_ is more useful than a plain boolean expression:
 
  * You want to [[poll the condition|The#polling]].
  * The subject has no single, expressively-named method to obtain the feature.
@@ -22,25 +22,24 @@ There are three situations where `the()` is more useful than a plain boolean exp
 
 ### Polling
 
-By default, the `the()` method evaluates the condition immediately.
+By default, the _the()_ method evaluates the condition immediately.
 
-You can insert a ticker into your expression
+You can insert a [[timeframe]] into your expression
 to poll until
 either the condition is satisfied
-or the ticker expires:
+or the poll timer expires:
 
     if(the(button, eventually(), is(visible()))) { ... }
     if(the(page, title(), within(10, SECONDS), is("Login Page))) { ... }
 
 If the condition is satisfied within the timeframe,
-`the()` returns `true`.
-If the ticker expires before the condition is satisfied,
-`the()` returns `false`.
+_the()_ returns _true_.
+If the timer expires before the condition is satisfied,
+_the()_ returns _false_.
 
 ### Extending the Subject
 
-#### A Troublesome Conditional
-
+**A Troublesome Conditional.**
 Suppose you are testing a web application using WebDriver.
 You want to evaluate whether some HTML element is currently visible.
 You could simply ask the element whether it is visible:
@@ -50,32 +49,29 @@ You could simply ask the element whether it is visible:
 
 There is a common situation in which this statement causes trouble.
 If the element is not currently present,
-`isVisible()` throws an exception.
+_isVisible()_ throws an exception.
 
-#### A Troublesome Solution
-
+**A Troublesome Solution.**
 You could guard against the problem by adding another clause to the expression:
 
     if(element.isPresent() && element.isVisible()) { ... }
 
 Because this situation is so common,
-this solution would sprinkle this compound `&&` expression throughout your code.
+this solution would sprinkle this compound _&&_ expression throughout your code.
 Duplication.
 Yuck.
 
-#### A Better Solution
-
+**A Better Solution.**
 To solve the common problem without duplication,
-create a `Feature` object that encapsulates the compound feature.
-Then write a factory method named `visible()` that yields the compound feature.
+create a _[[Feature]]_ object that encapsulates the compound feature.
+Then write a factory method named _visible()_ that yields the compound feature.
 Now you can use the factory method
 (which yields a nice, safe test for visibility)
 in conditional statements:
 
     if(the(button, is(visible()))) { ... }
 
-#### Bonus!
-
+**Bonus!**
 Now that you have a nicely named factory method
 that yields the compound feature object,
 you can use it in other expressions:
@@ -84,17 +80,17 @@ you can use it in other expressions:
     waitUntil(button, is(visible()));
     when(button, is(visible())).click();
 
-### Hey Emery, why did you call it `the()`?
+### Hey Emery, why did you call it _the()_?
 
 I struggled mightily with the name of this method.
 Primarily I wanted a name that would read nicely:
 
- * In conditional statements such as `if` and `while`
+ * In conditional statements such as _if_ and _while_
  * In the context of a wide range of subjects, features, and criteria.
 
 #### A Rejected Alternative
 
-I considered `valueOf()`.
+I considered _valueOf()_.
 This reads nicely when the condition
 is expressed as _subject, feature, criteria_:
 
@@ -107,7 +103,7 @@ when the condition is expressed as _subject, boolean-feature_:
 
 So far,
 in most of the hundreds of expressions where I want a boolean result,
-`the()` reads perfectly.
+_the()_ reads perfectly.
 
 #### One Drawback: Plural Subjects
 
