@@ -48,4 +48,4 @@ the result depends on the expression method:
 ### See Also
 
   - [[Timeframe]]
-  - [[_waitUntil()_ versus polled _asserThat()_|WaitUntilVersusPolledAssertions]]
+  - [[Waits versus polled assertions|UsageGuidelines#waits-versus-polled-assertions]]

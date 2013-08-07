@@ -28,7 +28,7 @@ over which to evaluate the condition.
 
 **Factory methods.**
 You typically supply
-the [[feature]], [[timeframe]], and [[criteria]].
+the [[feature]], [[timeframe]], and [[criteria]]
 (and sometimes the [[subject]])
 by calling [[factory methods|FactoryMethods]]
 whose names are specifically chosen
@@ -49,9 +49,7 @@ or a timer expires.
 An immediate expression evaluates the condition immediately,
 without polling.
 
-**Explicit and default timeframes.**
-You can explicitly specify a timeframe
-for each style of expression.
-Each style of expression has a default timeframe
-that it uses if you do not specify a timeframe.
+### See Also
+
+  - [[Usage Guidelines|UsageGuidelines]]
 

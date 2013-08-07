@@ -45,21 +45,3 @@ by inserting your own timeframe into the expression:
 include a _within()_ method,
 but you can easily [[create one yourself|Within]].### Default Timeframe
 
-### Omit _eventually()_ in _waitUntil()_ and _when()_ Expressions
-
-In _waitUntil()_ and _when()_ expressions,
-_eventually()_ is unnecessary.
-
-These two expressions are equivalent:
-
-    waitUntil(page, is(loaded())); // Implicitly uses the default timeframe
-    waitUntil(page, eventually(), is(loaded())); // Explicitly uses the default timeframe
-
-As are these two:
-
-    when(page, is(loaded())).close(); // Implicitly uses the default timeframe
-    when(page, eventually(), is(loaded())).close(); // Explicitly uses the default timeframe
-
-In general,
-omit _eventually()_ in these expressions.
-
