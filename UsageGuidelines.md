@@ -14,10 +14,10 @@ execution continues with the next statement in the code.
 If the timer expires,
 each method throws a `PollTimeoutException`.
 
-**Different Names for Different Intentions**
-
 The only difference between the two methods
 is their names.
+
+**Different names for different intentions.**
 The names were chosen
 so that each method expresses its _intention_ directly in the test code.  
 
@@ -34,15 +34,16 @@ is much stronger:
 It _declares that the system under test
 has the definite responsibility to satisfy the condition._
 
+**To declare a responsibility.**
 If your intention is to
-**declare that the system under test
-has the definite responsibility to satisfy the specified condition**,
+_declare that the system under test
+has the definite responsibility to satisfy the specified condition,_
 use an _assertThat()_ expression.
 
-Otherwise,
-use a _waitUntil()_
-expression.
-
+**To wait for a condition.**
+If your intention is to 
+_wait for some precondition before proceeding with the test_,
+use a _waitUntil()_ expression.
 
 ## Omit _eventually()_ in _waitUntil()_ and _when()_ Expressions
 
