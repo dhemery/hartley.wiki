@@ -17,8 +17,10 @@ Immediate assertions take two forms:
 
 Examples:
 
-    assertThat(page, title(), is("Login Page"));
-    assertThat(button, is(visible());
+```java
+assertThat(page, title(), is("Login Page"));
+assertThat(button, is(visible());
+```
 
 ### Polled Assertions
 
@@ -39,5 +41,7 @@ Polled assertions take two forms:
 
 Examples:
 
-    assertThat(page, title(), eventually(), is("Login Page"));
-    assertThat(button, within(10, SECONDS), is(visible());
+```java
+assertThat(page, title(), eventually(), is("Login Page"));
+assertThat(button, within(10, SECONDS), is(visible());
+```
