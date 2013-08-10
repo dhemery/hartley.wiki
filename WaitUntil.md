@@ -29,7 +29,7 @@ waitUntil(button, eventually(), is(visible()));
 waitUntil(page, title(), within(10, SECONDS), is("Login Page"));
 ```
 
-**Omit _eventually().**
+**Omit _eventually()_.**
 Note that _waitUntil()_ uses the _[[eventually()|Eventually]]_ timeframe by default.
 Therefore it is always unnecessary
 to add _eventually()_ to a _waitUntil()_ expression.
