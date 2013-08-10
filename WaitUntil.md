@@ -44,6 +44,10 @@ waitUntil(button, eventually(), is(visible()));
 waitUntil(page, title(), within(10, SECONDS), is("Login Page"));
 ```
 
+A [[timeframe]] is a [[ticker]] object
+that knows how often to poll,
+and how long to poll before expiring.
+
 **Omit _eventually()_.**
 Note that _waitUntil()_ uses the _[[eventually()|Eventually]]_ timeframe by default.
 Therefore it is always unnecessary
