@@ -1,4 +1,50 @@
-````
+The _waitUntil()_ method evaluates its condition repeatedly
+until either the condition is satisfied
+or the poll timer expires.
+If the poll timer expires,
+_waitUntil()_ throws a PollTimeoutException.
+If the condition is satisfied,
+_waitUntil() returns without throwing an exception.
+
+There are four forms for _waitUntil()_:
+
+> waitUntil([[subject]], [[feature]], [[timeframe]], [[criteria]])<br />
+> waitUntil([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])<br />
+> waitUntil([[subject]], [[feature]], [[criteria]])<br />
+> waitUntil([[subject]], [[boolean-feature|BooleanFeature]])<br />
+
+In the first two forms,
+you [[specify a timeframe|WaitUntil#specifying-the-timeframe]]
+over which to evaluate the condition.
+In the latter two forms,
+_waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
+
+### Specifying the Timeframe
+
+You may specify the timeframe
+over which _waitUntil()_ evaluates the condition:
+
+```java
+waitUntil(button, eventually(), is(visible()));
+waitUntil(page, title(), within(10, SECONDS), is("Login Page"));
+```
+
+**Omit _eventually().**
+Note that _waitUntil() uses the _eventually()_ timeframe by default.
+Therefore it is always unnecessary
+to add _eventually()_ to a _waitUntil()_ expression.
+In general,
+omit _eventually()_ from _waitUntil()_ expressions.
+
+**The _within()_ timeframe.**
+Note that the Hartley library
+does not currently supply a _within()_ method.
+However,
+it is easy to [[write your own|Within]].
+
+### Default Timeframe
+
+```java
 waitUntil(button, is(visible()));
 waitUntil(page, title(), is("Login Page"));
-````
+```
