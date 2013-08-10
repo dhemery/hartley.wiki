@@ -22,12 +22,10 @@ _waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
 ### Default Timeframe
 
 If you do not specify a timeframe,
-the _waitUntil()_ method uses the _default timeframe_
-that it obtains by calling
-the user-defined _[[eventually()|Eventually]]_ method.
-You implement the _eventually()_
-method to supply a default timeframe
-in the form of a [[ticker]] object.
+the _waitUntil()_ method uses the _[[default timeframe|Timeframe#default-timeframe]]_.
+It obtains the default timeframe
+by calling the _[[eventually()|Eventually]] method,
+which you implement.
 
 Examples of _waitUntil()_ expressions
 that use the default timeframe:
@@ -61,6 +59,9 @@ it is easy to [[write your own|Within]].
 
 ### See Also
 
-  - The [[Usage Guidelines|UsageGuidelines#waits-versus-polled-assertions]] for the subtle difference
+  - The [[subtle differences|UsageGuidelines#waits-versus-polled-assertions]]
     between the _waitUntil()_ method
     and the polled forms of the _assertThat()_ method.
+  - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
+  - How to write the _[[eventually()|Eventually]]_ method
+    to supply the default timeframe.
