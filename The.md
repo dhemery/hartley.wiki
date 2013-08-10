@@ -15,7 +15,7 @@ to indicate whether its condition is satisfied.
 
 The immediate _the()_ method has two forms:
 
-> the([[subject]], [[feature]], [[criteria]])
+> the([[subject]], [[feature]], [[criteria]])<br />
 > the([[subject]], [[boolean-feature|BooleanFeature]])
 
 ### Why Bother?
@@ -34,23 +34,25 @@ There are three situations where _the()_ is more useful than a plain boolean exp
    beyond the language supplied by its interface.
  * The surrounding code uses Hartley-style expressions, and you want to match the style.
 
-### Polling
+### Polled Evaluation
 
-By default, the _the()_ method evaluates the condition immediately.
-
-You can insert a [[timeframe]] into your expression
-to poll until
-either the condition is satisfied
-or the poll timer expires:
-
-    if(the(button, eventually(), is(visible()))) { ... }
-    if(the(page, title(), within(10, SECONDS), is("Login Page))) { ... }
-
-If the condition is satisfied within the timeframe,
-_the()_ returns _true_.
-If the timer expires before the condition is satisfied,
+The polled _the()_ method evaluates its condition repeatedly
+until either the condition is satisfied
+or the poll timer expires.
+If the poll timer expires,
 _the()_ returns _false_.
+If the condition is satisfied,
+_the()_ returns _true_.
 
+The polled _the()_ method has two forms:
+
+> the([[subject]], [[feature]], [[timeframe]], [[criteria]])<br />
+> the([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])
+
+```java
+if(the(button, eventually(), is(visible()))) { ... }
+if(the(page, title(), within(10, SECONDS), is("Login Page))) { ... }
+```
 ### Extending the Subject
 
 **A Troublesome Conditional.**
