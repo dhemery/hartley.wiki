@@ -21,10 +21,12 @@ The immediate _the()_ method has two forms:
 ### Why Bother?
 
 For many expressions,
-the _the()_ method offers little advantage over plain boolean expressions:
+the _the()_ method offers little advantage over plain boolean expressions like these:
 
+```java
     if(button.isVisible()) { ... }
     if(page.title().equals("Login Page")) { ... }
+```
 
 There are three situations where _the()_ is more useful than a plain boolean expression:
 
@@ -60,8 +62,10 @@ Suppose you are testing a web application using WebDriver.
 You want to evaluate whether some HTML element is currently visible.
 You could simply ask the element whether it is visible:
 
-    WebElement element = ...;
-    if(element.isVisible()) { ... }
+```java
+WebElement element = ...;
+if(element.isVisible()) { ... }
+```
 
 There is a common situation in which this statement causes trouble.
 If the element is not currently present,
@@ -70,7 +74,9 @@ _isVisible()_ throws an exception.
 **A Troublesome Solution.**
 You could guard against the problem by adding another clause to the expression:
 
-    if(element.isPresent() && element.isVisible()) { ... }
+```java
+if(element.isPresent() && element.isVisible()) { ... }
+```
 
 Because this situation is so common,
 this solution would sprinkle this compound _&&_ expression throughout your code.
@@ -85,16 +91,20 @@ Now you can use the factory method
 (which yields a nice, safe test for visibility)
 in conditional statements:
 
-    if(the(button, is(visible()))) { ... }
+```java
+if(the(button, is(visible()))) { ... }
+```
 
 **Bonus!**
 Now that you have a nicely named factory method
 that yields the compound feature object,
 you can use it in other expressions:
 
-    assertThat(button, is(visible()));
-    waitUntil(button, is(visible()));
-    when(button, is(visible())).click();
+```java
+assertThat(button, is(visible()));
+waitUntil(button, is(visible()));
+when(button, is(visible())).click();
+```
 
 ### Hey Emery, why did you call it _the()_?
 
@@ -110,12 +120,16 @@ I considered _valueOf()_.
 This reads nicely when the condition
 is expressed as _subject, feature, criteria_:
 
-    if(valueOf(page, title(), is("Login Page"))) { ... }
+```java
+if(valueOf(page, title(), is("Login Page"))) { ... }
+```
 
 But it reads poorly
 when the condition is expressed as _subject, boolean-feature_:
 
-    if(valueOf(button, is(visible()))) { ... }
+```java
+if(valueOf(button, is(visible()))) { ... }
+```
 
 So far,
 in most of the hundreds of expressions where I want a boolean result,
@@ -126,8 +140,12 @@ _the()_ reads perfectly.
 The one drawback I've encountered is when the subject is plural:
 Here is an awkward phrasing:
 
-    if(the(documents, size(), is(3))) { ... }
+```java
+if(the(documents, size(), is(3))) { ... }
+```
 
 If I rename the subject to make it singular, this reads better:
 
-    if(the(documentSet, size(), is(3))) { ... }
+```java
+if(the(documentSet, size(), is(3))) { ... }
+```
