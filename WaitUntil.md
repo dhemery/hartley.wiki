@@ -24,7 +24,7 @@ _waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
 If you do not specify a timeframe,
 the _waitUntil()_ method uses the _[[default timeframe|Timeframe#default-timeframe]]_.
 It obtains the default timeframe
-by calling the _[[eventually()|Eventually]] method,
+by calling the _[[eventually()|Eventually]]_ method,
 which you implement.
 
 Examples of _waitUntil()_ expressions
