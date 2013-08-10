@@ -1,6 +1,10 @@
 The _assertThat()_ method evaluates a condition
 and throws an exception if the condition is not satisfied.
 
+The _assertThat()_ method
+may be [[immediate|AssertThat#immediate-assertion]]
+or [[polled|AssertThat#polled-assertions]].
+
 ### Immediate Assertions
 
 An immediate assertion evaluates its condition
@@ -12,10 +16,12 @@ without throwing an exception.
 
 Immediate assertions take two forms:
 
-> _[[assertThat(subject, feature, criteria)|AssertThat#assertthat-subject-feature-criteria]]_<br />
-> _[[assertThat(subject, boolean-feature, criteria)|AssertThat#assertthat-subject-boolean-feature]]_
+> _[[assertThat(subject, feature, criteria)|AssertThat#assertthatsubject-feature-criteria]]_<br />
+> _[[assertThat(subject, boolean-feature)|AssertThat#assertthatsubject-boolean-feature]]_
 
 ### assertThat(subject, feature, criteria)
+
+### assertThat(subject, boolean-feature, criteria)
 
 Examples:
 
@@ -38,8 +44,8 @@ without throwing an exception.
 
 Polled assertions take two forms:
 
-> assertThat([[subject]], [[feature]], [[timeframe]], [[criteria]])<br />
-> assertThat([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])
+> _[[assertThat(subject, feature, timeframe, criteria)|AssertThat#assertthatsubject-feature-timeframe-criteria]]_<br />
+> _[[assertThat(subject, timeframe, boolean-feature)|AssertThat#assertthatsubject-timeframe-boolean-feature]]_
 
 Examples:
 
