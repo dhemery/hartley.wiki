@@ -61,6 +61,6 @@ it is easy to [[write your own|Within]].
 
 ### See Also
 
-  - [[WaitUntilVersusPolledAssertion]] for the subtle difference
+  - The [[Usage Guidelines|UsageGuidelines#waits-versus-polled-assertions]] for the subtle difference
     between the _waitUntil()_ method
     and the polled forms of the _assertThat()_ method.
