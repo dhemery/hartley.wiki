@@ -38,6 +38,8 @@ If the condition is satisfied,
 _assertThat()_ returns
 without throwing an exception.
 
+To write a polled assertion,
+you insert a [[timeframe]] into the expression.
 Polled assertions take two forms:
 
 > assertThat([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
@@ -49,3 +51,10 @@ Examples:
 assertThat(page, title(), eventually(), is("Login Page"));
 assertThat(button, within(10, SECONDS), is(visible());
 ```
+
+### See Also
+
+  - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
+  - The [[subtle differences|UsageGuidelines#waits-versus-polled-assertions]]
+    between the _waitUntil()_ method
+    and the polled forms of the _assertThat()_ method.
