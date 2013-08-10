@@ -12,10 +12,12 @@ that I write over and over in test automation code.
 
 Example expressions:
 
-    assertThat(page, title(), eventually(), is("Login Page"));
-    if(the(page, title(), is("Login Page"))) { ... }
-    waitUntil(loginPage, is(loaded()));
-    when(loginPage, is(loaded())).submitCredentials(USERNAME, PASSWORD);
+```java
+assertThat(page, title(), eventually(), is("Login Page"));
+if(the(page, title(), is("Login Page"))) { ... }
+waitUntil(loginPage, is(loaded()));
+when(loginPage, is(loaded())).submitCredentials(USERNAME, PASSWORD);
+```
 
 ### Additional Details about the Syntax
 
