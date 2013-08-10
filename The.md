@@ -1,8 +1,22 @@
-The _the()_ method returns _true_ or _false_ to indicate whether a condition is satisfied.
+The _the()_ method returns _true_ or _false_ to indicate whether its condition is satisfied.
+
 It is useful primarily in _if_ statements:
 
-    if(the(button, is(visible()))) { ... }
-    if(the(page, title(), is("Login Page"))) { ... }
+```java
+if(the(button, is(visible()))) { ... }
+if(the(page, title(), is("Login Page"))) { ... }
+```
+
+### Immediate Evaluation
+
+The immediate _the()_ method evaluates its condition immediately,
+and returns _true_ or _false_
+to indicate whether its condition is satisfied.
+
+The immediate _the()_ method has two forms:
+
+> the([[subject]], [[feature]], [[criteria]])
+> the([[subject]], [[boolean-feature|BooleanFeature]])
 
 ### Why Bother?
 
