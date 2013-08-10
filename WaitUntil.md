@@ -4,7 +4,7 @@ or the poll timer expires.
 If the poll timer expires,
 _waitUntil()_ throws a PollTimeoutException.
 If the condition is satisfied,
-_waitUntil() returns without throwing an exception.
+_waitUntil()_ returns without throwing an exception.
 
 There are four forms for _waitUntil()_:
 
