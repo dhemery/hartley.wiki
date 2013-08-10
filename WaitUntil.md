@@ -58,3 +58,9 @@ Note that the Hartley library
 does not currently supply a _within()_ method.
 However,
 it is easy to [[write your own|Within]].
+
+### See Also
+
+  - [[WaitUntilVersusPolledAssertion]] for the subtle difference
+    between the _waitUntil()_ method
+    and the polled forms of the _assertThat()_ method.
