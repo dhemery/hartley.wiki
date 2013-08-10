@@ -74,6 +74,6 @@ assertThat(button, within(10, SECONDS), is(visible());
     to supply the default timeframe.
   - How to write a _[[within()|Within]]_ method
     to supply custom timeframes.
-   - The [[subtle differences|UsageGuidelines#waits-versus-polled-assertions]]
+  - The [[subtle differences|UsageGuidelines#waits-versus-polled-assertions]]
     between the _waitUntil()_ method
     and the polled forms of the _assertThat()_ method.
