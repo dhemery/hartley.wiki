@@ -12,8 +12,10 @@ without throwing an exception.
 
 Immediate assertions take two forms:
 
-> assertThat([[subject]], [[feature]], [[criteria]])<br />
-> assertThat([[subject]], [[boolean-feature|BooleanFeature]])
+> _[[assertThat(subject, feature, criteria)|AssertThat#assertthat-subject-feature-criteria]]_<br />
+> _[[assertThat(subject, boolean-feature, criteria)|AssertThat#assertthat-subject-boolean-feature]]_
+
+### assertThat(subject, feature, criteria)
 
 Examples:
 
