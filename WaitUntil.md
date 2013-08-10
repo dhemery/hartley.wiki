@@ -19,6 +19,23 @@ over which to evaluate the condition.
 In the latter two forms,
 _waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
 
+### Default Timeframe
+
+If you do not specify a timeframe,
+the _waitUntil()_ method uses the _default timeframe_
+that it obtains by calling
+the user-defined _[[eventually()|Eventually]] method.
+You implement the _eventually()_
+method to supply a default timeframe
+in the form of a [[ticker]] object.
+
+Examples of _waitUntil()_ expressions
+that use the default timeframe:
+```java
+waitUntil(button, is(visible()));
+waitUntil(page, title(), is("Login Page"));
+```
+
 ### Specifying the Timeframe
 
 You may specify the timeframe
@@ -41,10 +58,3 @@ Note that the Hartley library
 does not currently supply a _within()_ method.
 However,
 it is easy to [[write your own|Within]].
-
-### Default Timeframe
-
-```java
-waitUntil(button, is(visible()));
-waitUntil(page, title(), is("Login Page"));
-```
