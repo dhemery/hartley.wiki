@@ -45,6 +45,13 @@ Polled assertions take two forms:
 > _assertThat([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
 > _assertThat([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])_
 
+Examples:
+
+```java
+assertThat(page, title(), eventually(), is("Login Page"));
+assertThat(button, within(10, SECONDS), is(visible());
+```
+
 A [[timeframe]] is a [[ticker]] object
 that knows how often to poll,
 and how long to poll before expiring.
@@ -59,13 +66,6 @@ Note that the Hartley library
 does not currently supply a _within()_ method.
 However,
 it is easy to [[write your own|Within]].
-
-Examples:
-
-```java
-assertThat(page, title(), eventually(), is("Login Page"));
-assertThat(button, within(10, SECONDS), is(visible());
-```
 
 ### See Also
 
