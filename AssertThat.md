@@ -53,10 +53,6 @@ and how long to poll before expiring.
 The Hartley library defines the  _[[eventually()|Eventually]]_ method
 but does not implement it.
 You must implement it yourself.
-The main purpose of the _eventually()_ method
-to supply the _[[default timeframe|Timeframe#default-timeframe]]_
-for _[[wait()|Wait]]_ and _[[waitUntil()|WaitUntil()]]_ expressions,
-but _eventually()_ is also useful in assertions.
 
 **The _within()_ timeframe.**
 Note that the Hartley library
