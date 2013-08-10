@@ -24,7 +24,7 @@ _waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
 If you do not specify a timeframe,
 the _waitUntil()_ method uses the _default timeframe_
 that it obtains by calling
-the user-defined _[[eventually()|Eventually]] method.
+the user-defined _[[eventually()|Eventually]]_ method.
 You implement the _eventually()_
 method to supply a default timeframe
 in the form of a [[ticker]] object.
