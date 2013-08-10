@@ -17,7 +17,7 @@ without throwing an exception.
 Immediate assertions take two forms:
 
 > assertThat([[subject]], [[feature]], [[criteria]])<br />
-> assertThat([[subject]], [[boolean-feature]])
+> assertThat([[subject]], [[boolean-feature|BooleanFeature]])
 
 Examples:
 
@@ -41,7 +41,7 @@ without throwing an exception.
 Polled assertions take two forms:
 
 > assertThat([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
-> assertThat([[subject]], [[timeframe]], [[boolean-feature]])
+> assertThat([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])
 
 Examples:
 
