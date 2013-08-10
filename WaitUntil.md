@@ -59,9 +59,9 @@ it is easy to [[write your own|Within]].
 
 ### See Also
 
+  - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
+  - How to write an _[[eventually()|Eventually]]_ method
+    to supply the default timeframe.
   - The [[subtle differences|UsageGuidelines#waits-versus-polled-assertions]]
     between the _waitUntil()_ method
     and the polled forms of the _assertThat()_ method.
-  - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
-  - How to write the _[[eventually()|Eventually]]_ method
-    to supply the default timeframe.
