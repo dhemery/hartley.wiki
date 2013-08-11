@@ -17,8 +17,8 @@ Immediate _the()_ expressions have two forms:
 Examples:
 
 ```java
-if(the(button, is(visible()))) { ... }
 if(the(page, title(), is("Login Page"))) { ... }
+if(the(button, is(visible()))) { ... }
 ```
 
 ### Polled Evaluation
@@ -38,8 +38,8 @@ The polled _the()_ method has two forms:
 Examples:
 
 ```java
-if(the(button, eventually(), is(visible()))) { ... }
 if(the(page, title(), within(10, SECONDS), is("Login Page"))) { ... }
+if(the(button, eventually(), is(visible()))) { ... }
 ```
 
 ### Design Considerations
