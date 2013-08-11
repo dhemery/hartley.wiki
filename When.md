@@ -1,13 +1,12 @@
 The _when()_ method evaluates its condition repeatedly over some timeframe.
-If the condition remains unsatisfied
-at the end of the timeframe,
-the method throws a `PollTimeoutException`
-describing the unsatisfied condition.
 
-If the condition is satisfied during the timeframe,
-the method either returns its subject
-or performs some action on the subject
-(depending on the form of th expression).
+  - If the condition is satisfied within the timeframe,
+    the method either returns its subject
+    or acts on the subject
+    (depending on the form of the expression).
+  - If the timeframe ends before the condition becomes satisfied,
+    the method throws a `PollTimeoutException`
+    describing the unsatisfied condition.
 
 There are eight forms of _when()_ expression.
 The first two forms

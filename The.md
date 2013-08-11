@@ -18,14 +18,21 @@ Immediate _the()_ expressions have two forms:
 > _the([[subject]], [[feature]], [[criteria]])_<br />
 > _the([[subject]], [[boolean-feature|BooleanFeature]])_
 
+Examples:
+
+```java
+if(the(button, is(visible()))) { ... }
+if(the(page, title(), is("Login Page"))) { ... }
+```
+
 ### Why Bother?
 
 In many situations
 _the()_ expressions offer little advantage over plain boolean expressions like these:
 
 ```java
-    if(button.isVisible()) { ... }
-    if(page.title().equals("Login Page")) { ... }
+if(button.isVisible()) { ... }
+if(page.title().equals("Login Page")) { ... }
 ```
 
 There are three situations where _the()_ is more useful than a plain boolean expression:
@@ -39,15 +46,18 @@ There are three situations where _the()_ is more useful than a plain boolean exp
 ### Polled Evaluation
 
 A polled _the()_ expression evaluates its condition repeatedly over some timeframe.
-If the condition becomes satisfied within the timeframe,
-the method returns _true_.
-If the timeframe ends before the condition becomes satisfied,
-the method returns _false_.
+
+  - If the condition is satisfied within the timeframe,
+    the method returns _true_.
+  - If the timeframe ends before the condition becomes satisfied,
+    the method returns _false_.
 
 The polled _the()_ method has two forms:
 
 > _the([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
 > _the([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])_
+
+Examples:
 
 ```java
 if(the(button, eventually(), is(visible()))) { ... }

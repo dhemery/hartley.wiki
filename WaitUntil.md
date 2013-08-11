@@ -1,9 +1,10 @@
 The _waitUntil()_ method evaluates its condition repeatedly over some timeframe.
-If the condition becomes satisfied within the timeframe,
-the method returns.
-If the condition remains unsatisfied at the end of the timeframe,
-the method throws a `PollTimeoutException`
-describing the unsatisfied condition.
+
+  - If the condition is satisfied within the timeframe,
+    the method returns.
+  - If the timeframe ends before the condition becomes satisfied,
+    the method throws a `PollTimeoutException`
+    describing the unsatisfied condition.
 
 There are four forms for _waitUntil()_.
 In the first two forms,
