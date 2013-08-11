@@ -1,10 +1,9 @@
-The _waitUntil()_ method evaluates its condition repeatedly
-until either the condition is satisfied
-or the poll timer expires.
-If the poll timer expires,
-_waitUntil()_ throws a PollTimeoutException.
-If the condition is satisfied,
-_waitUntil()_ returns without throwing an exception.
+The _waitUntil()_ method evaluates its condition repeatedly over some timeframe.
+If the condition becomes satisfied within the timeframe,
+the method returns.
+If the condition remains unsatisfied at the end of the timeframe,
+the method throws a `PollTimeoutException`
+describing the unsatisfied condition.
 
 There are four forms for _waitUntil()_.
 In the first two forms,

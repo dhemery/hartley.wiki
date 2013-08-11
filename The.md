@@ -9,19 +9,19 @@ if(the(page, title(), is("Login Page"))) { ... }
 
 ### Immediate Evaluation
 
-The immediate _the()_ method evaluates its condition immediately,
+An immediate _the()_ expression evaluates its condition immediately,
 and returns _true_ or _false_
 to indicate whether its condition is satisfied.
 
-The immediate _the()_ method has two forms:
+Immediate _the()_ expressions have two forms:
 
 > _the([[subject]], [[feature]], [[criteria]])_<br />
 > _the([[subject]], [[boolean-feature|BooleanFeature]])_
 
 ### Why Bother?
 
-For many expressions,
-the _the()_ method offers little advantage over plain boolean expressions like these:
+In many situations
+_the()_ expressions offer little advantage over plain boolean expressions like these:
 
 ```java
     if(button.isVisible()) { ... }
@@ -38,13 +38,11 @@ There are three situations where _the()_ is more useful than a plain boolean exp
 
 ### Polled Evaluation
 
-The polled _the()_ method evaluates its condition repeatedly
-until either the condition is satisfied
-or the poll timer expires.
-If the poll timer expires,
-_the()_ returns _false_.
-If the condition is satisfied,
-_the()_ returns _true_.
+A polled _the()_ expression evaluates its condition repeatedly over some timeframe.
+If the condition becomes satisfied within the timeframe,
+the method returns _true_.
+If the timeframe ends before the condition becomes satisfied,
+the method returns _false_.
 
 The polled _the()_ method has two forms:
 
