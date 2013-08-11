@@ -1,26 +1,24 @@
-The _when()_ method evaluates its condition repeatedly
+A _when()_ expression evaluates its condition repeatedly
 until either the condition is satisfied
 or the poll timer expires.
 If the poll timer expires
 _when()_ throws a PollTimeoutException.
 If the condition is satisfied,
 _when()_ either acts on its subject
-(if the expression supplies an action)
-or returns its subject.
+or returns its subject,
+depending on the specific form of the expression.
 
-There are eight forms of _when()_ expressions.
+There are eight forms of _when()_ expression.
 The first two forms
-wait until the condition is satisfied,
-then [[return the subject|When#returning-the-subject]].
+[[return the subject|When#returning-the-subject]].
 You can then call some method on the subject.
 
 > _when([[subject]], [[feature]], [[criteria]]).someMethod()_<br />
 > _when([[subject]], [[boolean-feature|BooleanFeature]]).someMethod()_
 
 The next two forms
-wait until the condition is satisfied,
-then [[act on the subject|When#acting-on-the-subject]]
-by invoking an action that you supply:
+[[perform a user-supplied action|When#acting-on-the-subject]]
+on the subject:
 
 > _when([[subject]], [[feature]], [[criteria]], [[action]])_<br />
 > _when([[subject]], [[boolean-feature|BooleanFeature]], [[action]])_<br />
@@ -29,7 +27,8 @@ Each of the preceeding forms
 uses the _[[default timeframe|When#default-timeframe]]_
 to wait for the condition.
 There are also four forms
-in which you [[specify the timeframe|When#specifying-the-timeframe]]:
+in which you [[specify the timeframe|When#specifying-the-timeframe]]
+over which to evaluate the condition:
 
 > _when([[subject]], [[feature]], [[timeframe]], [[criteria]]).someMethod()_<br />
 > _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]]).someMethod()_<br />
@@ -54,9 +53,8 @@ when(page, title(), is("Login Page")).close();
 
 ### Acting on the Subject
 
-You may pass an [[action]] to the _when()_ method.
-When the condition is satisfied,
-the _when()_ method invokes the action's _actOn()_ method,
+If supply an [[action]],
+the _when()_ method calls the action's _actOn()_ method,
 passing it the subject:
 
 > _when([[subject]], [[feature]], [[criteria]], [[action]])_<br />
@@ -71,7 +69,19 @@ when(button, is(visible()), flash());
 when(page, title(), is("Login Page"), saveSourceTo(FILENAME));
 ```
 
-You implement the action that you wish to invoke.
+This first example equivalent to:
+
+```java
+waitUntil(button, is(visible()));
+flash().actOn(button);
+```
+
+and the second is equivalent to:
+
+```java
+waitUntil(page, title(), is("Login Page"));
+saveSourceTo(FILENAME).actOn(page);
+```
 
 ### Default Timeframe
 
@@ -83,6 +93,7 @@ which you implement.
 
 Examples of _when()_ expressions
 that use the default timeframe:
+
 ```java
 when(button, is(visible())).click();
 when(page, title(), is("Login Page")).close();
@@ -121,6 +132,7 @@ it is easy to [[write your own|Within]].
 
 ### See Also
 
+  - How to create a custom [[action]].
   - How the [[parts of an expression|ConditionSyntax]] relate to each other.
   - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
   - How to write an _[[eventually()|Eventually]]_ method
