@@ -46,7 +46,7 @@ if(the(button, eventually(), is(visible()))) { ... }
 
 Of all the Hartley expressions,
 the _the()_ expression is probably the most puzzling,
-both [[in intent|The#why-bother]] and [[in name|The#the-name]].
+both [[in intent|The#the-intent]] and [[in name|The#the-name]].
 Below I will do my best to explain.
 
 #### The Intent
