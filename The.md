@@ -1,11 +1,7 @@
 A _the()_ expression evaluates whether its condition is satisfied.
 
-It is useful primarily in _if_ statements:
-
-```java
-if(the(button, is(visible()))) { ... }
-if(the(page, title(), is("Login Page"))) { ... }
-```
+It may evaluate its condition either
+[[immediately|The#immediate-evaluation]] or [[over a specified timeframe|The#polled-evaluation]].
 
 ### Immediate Evaluation
 
@@ -24,24 +20,6 @@ Examples:
 if(the(button, is(visible()))) { ... }
 if(the(page, title(), is("Login Page"))) { ... }
 ```
-
-### Why Bother?
-
-In many situations
-_the()_ expressions offer little advantage over plain boolean expressions like these:
-
-```java
-if(button.isVisible()) { ... }
-if(page.title().equals("Login Page")) { ... }
-```
-
-There are three situations where _the()_ is more useful than a plain boolean expression:
-
- * You want to [[poll the condition|The#polling]].
- * The subject has no single, expressively-named method to obtain the feature.
-   The Hartley syntax allows you to [[extend the subject|The#extending-the-subject]]
-   beyond the language supplied by its interface.
- * The surrounding code uses Hartley-style expressions, and you want to match the style.
 
 ### Polled Evaluation
 
@@ -64,7 +42,32 @@ if(the(button, eventually(), is(visible()))) { ... }
 if(the(page, title(), within(10, SECONDS), is("Login Page))) { ... }
 ```
 
-### Extending the Subject
+### Design Considerations
+
+Of all the Hartley expressions,
+the _the()_ expression is probably the most puzzling,
+both [[in intent|The#why-bother]] and [[in name|The#the-name]].
+Below I will do my best to explain.
+
+#### The Intent
+
+In many situations
+_the()_ expressions offer little advantage over plain boolean expressions like these:
+
+```java
+if(button.isVisible()) { ... }
+if(page.title().equals("Login Page")) { ... }
+```
+
+There are three situations where _the()_ is more useful than a plain boolean expression:
+
+ * You want to [[poll the condition|The#polling]].
+ * The subject has no single, expressively-named method to obtain the feature.
+   The Hartley syntax allows you to [[extend the subject|The#extending-the-subject]]
+   beyond the language supplied by its interface.
+ * The surrounding code uses Hartley-style expressions, and you want to match the style.
+
+#### Extending the Subject
 
 **A Troublesome Conditional.**
 Suppose you are testing a web application using WebDriver.
@@ -115,7 +118,10 @@ waitUntil(button, is(visible()));
 when(button, is(visible())).click();
 ```
 
-### Hey Emery, why did you call it _the()_?
+#### The Name
+
+Here is a reasonable question:
+"Hey Emery, why on earth would you call a method _the()_?"
 
 I struggled mightily with the name of this method.
 Primarily I wanted a name that would read nicely:
@@ -123,8 +129,7 @@ Primarily I wanted a name that would read nicely:
  * In conditional statements such as _if_ and _while_
  * In the context of a wide range of subjects, features, and criteria.
 
-#### A Rejected Alternative
-
+**A rejected alternative.**
 I considered _valueOf()_.
 This reads nicely when the condition
 is expressed as _subject, feature, criteria_:
@@ -144,8 +149,7 @@ So far,
 in most of the hundreds of expressions where I want a boolean result,
 _the()_ reads perfectly.
 
-#### One Drawback: Plural Subjects
-
+**One drawback: Plural subjects.**
 The one drawback I've encountered is when the subject is plural:
 Here is an awkward phrasing:
 
