@@ -51,6 +51,20 @@ when(button, is(visible())).click();
 when(page, title(), is("Login Page")).close();
 ```
 
+The first example is equivalent to:
+
+```java
+waitUntil(button, is(visible()));
+button.click();
+```
+
+and the second is equivalent to:
+
+```java
+waitUntil(page, title(), is("Login Page"));
+page.close();
+```
+
 ### Acting on the Subject
 
 If supply an [[action]],
