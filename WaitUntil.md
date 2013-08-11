@@ -6,18 +6,21 @@ _waitUntil()_ throws a PollTimeoutException.
 If the condition is satisfied,
 _waitUntil()_ returns without throwing an exception.
 
-There are four forms for _waitUntil()_:
-
-> waitUntil([[subject]], [[feature]], [[timeframe]], [[criteria]])<br />
-> waitUntil([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])<br />
-> waitUntil([[subject]], [[feature]], [[criteria]])<br />
-> waitUntil([[subject]], [[boolean-feature|BooleanFeature]])<br />
-
+There are four forms for _waitUntil()_.
 In the first two forms,
 you [[specify a timeframe|WaitUntil#specifying-the-timeframe]]
-over which to evaluate the condition.
-In the latter two forms,
-_waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
+over which to evaluate the condition:
+
+> _waitUntil([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
+> _waitUntil([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])_<br />
+
+In the next two forms,
+you omit the timeframe,
+and _waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
+
+> _waitUntil([[subject]], [[feature]], [[criteria]])_<br />
+> _waitUntil([[subject]], [[boolean-feature|BooleanFeature]])_
+
 
 ### Default Timeframe
 
@@ -63,6 +66,7 @@ it is easy to [[write your own|Within]].
 
 ### See Also
 
+  - How the [[parts of an expression|ConditionSyntax]] relate to each other.
   - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
   - How to write an _[[eventually()|Eventually]]_ method
     to supply the default timeframe.

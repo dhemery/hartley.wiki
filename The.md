@@ -15,8 +15,8 @@ to indicate whether its condition is satisfied.
 
 The immediate _the()_ method has two forms:
 
-> the([[subject]], [[feature]], [[criteria]])<br />
-> the([[subject]], [[boolean-feature|BooleanFeature]])
+> _the([[subject]], [[feature]], [[criteria]])_<br />
+> _the([[subject]], [[boolean-feature|BooleanFeature]])_
 
 ### Why Bother?
 
@@ -48,13 +48,14 @@ _the()_ returns _true_.
 
 The polled _the()_ method has two forms:
 
-> the([[subject]], [[feature]], [[timeframe]], [[criteria]])<br />
-> the([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])
+> _the([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
+> _the([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])_
 
 ```java
 if(the(button, eventually(), is(visible()))) { ... }
 if(the(page, title(), within(10, SECONDS), is("Login Page))) { ... }
 ```
+
 ### Extending the Subject
 
 **A Troublesome Conditional.**
@@ -149,3 +150,12 @@ If I rename the subject to make it singular, this reads better:
 ```java
 if(the(documentSet, size(), is(3))) { ... }
 ```
+
+### See Also
+
+  - How the [[parts of an expression|ConditionSyntax]] relate to each other.
+  - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
+  - How to write an _[[eventually()|Eventually]]_ method
+    to supply a default timeframe.
+  - How to write a _[[within()|Within]]_ method
+    to supply custom timeframes.
