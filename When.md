@@ -67,7 +67,7 @@ page.close();
 
 ### Acting on the Subject
 
-If supply an [[action]],
+If you supply an [[action]],
 the _when()_ method calls the action's _actOn()_ method,
 passing it the subject:
 
