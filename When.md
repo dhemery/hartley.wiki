@@ -4,9 +4,9 @@ Think of a _when()_ expression as establishing a precondition
 before taking further action on the subject.
 
 A _when()_ expression may [[return its subject|When#returning-the-subject]]
-or [[perform a user-specified action on its subject|When#acting-on-the-subject]]
+or [[perform a user-specified action on its subject|When#acting-on-the-subject]].
 
-A _when()_ espression may [[specify a timeframe|When#specifying-the-timeframe]]
+A _when()_ expression may [[specify a timeframe|When#specifying-the-timeframe]]
 or [[use the default timeframe|When#default-timeframe]].
 
 ### Results
