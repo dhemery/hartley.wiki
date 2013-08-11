@@ -26,10 +26,15 @@ by invoking an action that you supply:
 > _when([[subject]], [[boolean-feature|BooleanFeature]], [[action]])_<br />
 
 Each of the preceeding forms
-uses the _[[default timeframe|When#default-timeframe]]
+uses the _[[default timeframe|When#default-timeframe]]_
 to wait for the condition.
 There are also four forms
 in which you [[specify the timeframe|When#specifying-the-timeframe]]:
+
+> _when([[subject]], [[feature]], [[timeframe]], [[criteria]]).someMethod()_<br />
+> _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]]).someMethod()_
+> _when([[subject]], [[feature]], [[timeframe]], [[criteria]], [[action]])_<br />
+> _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]], [[action]])_<br />
 
 ### Returning the Subject
 
