@@ -32,7 +32,7 @@ There are also four forms
 in which you [[specify the timeframe|When#specifying-the-timeframe]]:
 
 > _when([[subject]], [[feature]], [[timeframe]], [[criteria]]).someMethod()_<br />
-> _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]]).someMethod()_
+> _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]]).someMethod()_<br />
 > _when([[subject]], [[feature]], [[timeframe]], [[criteria]], [[action]])_<br />
 > _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]], [[action]])_<br />
 
