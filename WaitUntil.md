@@ -1,4 +1,6 @@
-The _waitUntil()_ method evaluates its condition repeatedly over some timeframe.
+A _waitUntil()_ expression waits until its condition is satisfied.
+
+Each form of _when()_ expression evalutes its condition repeatedly over some timeframe.
 
   - If the condition is satisfied within the timeframe,
     the method returns.
@@ -6,41 +8,26 @@ The _waitUntil()_ method evaluates its condition repeatedly over some timeframe.
     the method throws a `PollTimeoutException`
     describing the unsatisfied condition.
 
-There are four forms for _waitUntil()_.
-In the first two forms,
-you [[specify a timeframe|WaitUntil#specifying-the-timeframe]]
-over which to evaluate the condition:
+You may [[specify a timeframe|WaitUntil#specifying-the-timeframe]]:
 
 > _waitUntil([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
 > _waitUntil([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])_<br />
 
-In the next two forms,
-you omit the timeframe,
-and _waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
+Or you may omit the timeframe,
+in which case the expression uses the [[default timeframe|WaitUntil#default-timeframe]]:
 
 > _waitUntil([[subject]], [[feature]], [[criteria]])_<br />
 > _waitUntil([[subject]], [[boolean-feature|BooleanFeature]])_
-
-
-### Default Timeframe
-
-If you do not specify a timeframe,
-the _waitUntil()_ method uses the _[[default timeframe|Timeframe#default-timeframe]]_.
-It obtains the default timeframe
-by calling the _[[eventually()|Eventually]]_ method,
-which you implement.
-
-Examples of _waitUntil()_ expressions
-that use the default timeframe:
-```java
-waitUntil(button, is(visible()));
-waitUntil(page, title(), is("Login Page"));
-```
 
 ### Specifying the Timeframe
 
 You may specify the timeframe
 over which _waitUntil()_ evaluates the condition:
+
+> _waitUntil([[subject]], [[feature]], [[timeframe]], [[criteria]])_<br />
+> _waitUntil([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]])_<br />
+
+Examples:
 
 ```java
 waitUntil(button, eventually(), is(visible()));
@@ -63,6 +50,40 @@ Note that the Hartley library
 does not currently supply a _within()_ method.
 However,
 it is easy to [[write your own|Within]].
+
+### Default Timeframe
+
+In the two most common forms of _waitUntil()_ expression,
+you do not specify a timeframe:
+
+> _waitUntil([[subject]], [[feature]], [[criteria]])_<br />
+> _waitUntil([[subject]], [[boolean-feature|BooleanFeature]])_
+
+With these forms,
+_waitUntil()_ uses the [[default timeframe|WaitUntil#default-timeframe]].
+It obtains the default timeframe
+by calling the _[[eventually()|Eventually]]_ method,
+which you implement.
+
+Examples of _waitUntil()_ expressions
+that use the default timeframe:
+```java
+waitUntil(button, is(visible()));
+waitUntil(page, title(), is("Login Page"));
+```
+
+If you do not specify a timeframe,
+the _waitUntil()_ method uses the _[[default timeframe|Timeframe#default-timeframe]]_.
+It obtains the default timeframe
+by calling the _[[eventually()|Eventually]]_ method,
+which you implement.
+
+Examples of _waitUntil()_ expressions
+that use the default timeframe:
+```java
+waitUntil(button, is(visible()));
+waitUntil(page, title(), is("Login Page"));
+```
 
 ### See Also
 

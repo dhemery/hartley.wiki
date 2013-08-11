@@ -1,39 +1,25 @@
-The _when()_ method evaluates its condition repeatedly over some timeframe.
+A _when()_ expression
+acts on its subject when its condition is satisfied.
+Think of a _when()_ expression as establishing a precondition
+before taking further action on the subject.
+
+A _when()_ expression may [[return its subject|When#returning-the-subject]]
+or [[perform a user-specified action on its subject|When#acting-on-the-subject]]
+
+A _when()_ espression may [[specify a timeframe|When#specifying-the-timeframe]]
+or [[use the default timeframe|When#default-timeframe]].
+
+### Results
+
+Each form of _when()_ expression evaluates its condition over some timeframe.
 
   - If the condition is satisfied within the timeframe,
-    the method either returns its subject
-    or acts on the subject
-    (depending on the form of the expression).
+    the method [[returns its subject|When#returning-the-subject]]
+    or [[performs a user-specified action on its subject|When#acting-on-the-subject]],
+    depending on the specific form of the expression.
   - If the timeframe ends before the condition becomes satisfied,
     the method throws a `PollTimeoutException`
     describing the unsatisfied condition.
-
-There are eight forms of _when()_ expression.
-The first two forms
-[[return the subject|When#returning-the-subject]].
-You can then call some method on the subject.
-
-> _when([[subject]], [[feature]], [[criteria]]).someMethod()_<br />
-> _when([[subject]], [[boolean-feature|BooleanFeature]]).someMethod()_
-
-The next two forms
-[[perform a user-supplied action|When#acting-on-the-subject]]
-on the subject:
-
-> _when([[subject]], [[feature]], [[criteria]], [[action]])_<br />
-> _when([[subject]], [[boolean-feature|BooleanFeature]], [[action]])_<br />
-
-Each of the preceeding forms
-uses the _[[default timeframe|When#default-timeframe]]_
-to wait for the condition.
-There are also four forms
-in which you [[specify the timeframe|When#specifying-the-timeframe]]
-over which to evaluate the condition:
-
-> _when([[subject]], [[feature]], [[timeframe]], [[criteria]]).someMethod()_<br />
-> _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]]).someMethod()_<br />
-> _when([[subject]], [[feature]], [[timeframe]], [[criteria]], [[action]])_<br />
-> _when([[subject]], [[timeframe]], [[boolean-feature|BooleanFeature]], [[action]])_<br />
 
 ### Returning the Subject
 

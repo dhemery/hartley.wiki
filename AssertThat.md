@@ -1,4 +1,4 @@
-The _assertThat()_ method
+An _assertThat()_ expression
 asserts that its condition is satisfied.
 
 An _assertThat()_ expression

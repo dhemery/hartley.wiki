@@ -1,4 +1,4 @@
-The _the()_ method returns _true_ or _false_ to indicate whether its condition is satisfied.
+A _the()_ expression evaluates whether its condition is satisfied.
 
 It is useful primarily in _if_ statements:
 
