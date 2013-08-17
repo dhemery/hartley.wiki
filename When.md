@@ -87,9 +87,6 @@ saveSourceTo(FILENAME).actOn(page);
 
 If you do not specify a timeframe,
 the _when()_ method uses the _[[default timeframe|Timeframe#default-timeframe]]_.
-It obtains the default timeframe
-by calling the _[[eventually()|Eventually]]_ method,
-which you implement.
 
 Examples of _when()_ expressions
 that use the default timeframe:
@@ -117,25 +114,12 @@ A [[timeframe]] is a [[ticker]] object
 that knows how often to poll,
 and how long to poll before expiring.
 
-**Omit _eventually()_.**
-Note that _when()_ uses the _[[eventually()|Eventually]]_ timeframe by default.
-Therefore it is always unnecessary
-to add _eventually()_ to a _when()_ expression.
-In general,
-omit _eventually()_ from _when()_ expressions.
-
-**The _within()_ timeframe.**
-Note that the Hartley library
-does not currently supply a _within()_ method.
-However,
-it is easy to [[write your own|Within]].
-
 ### See Also
 
   - How to create a custom [[action]].
   - How the [[parts of an expression|ConditionSyntax]] relate to each other.
   - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
-  - How to write an _[[eventually()|Eventually]]_ method
-    to supply the default timeframe.
+  - The _[[eventually()|Eventually]]_ timeframe
+    and how to supply [[default tickers|DefaultTicker]].
   - How to write a _[[within()|Within]]_ method
     to supply custom timeframes.

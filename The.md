@@ -167,7 +167,7 @@ if(the(documentSet, size(), is(3))) { ... }
 
   - How the [[parts of an expression|ConditionSyntax]] relate to each other.
   - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
-  - How to write an _[[eventually()|Eventually]]_ method
-    to supply a default timeframe.
+  - The _[[eventually()|Eventually]]_ timeframe
+    and how to supply [[default tickers|DefaultTicker]].
   - How to write a _[[within()|Within]]_ method
     to supply custom timeframes.

@@ -32,7 +32,7 @@ assertThat(button, is(visible());
 
 ### Polled Assertions
 
-A polled assertion evaluates its condition repeatedly over some timeframe.
+A polled assertion evaluates its condition repeatedly over some [[timeframe]].
 
   - If the condition is satisfied within the timeframe,
     the method returns.
@@ -54,27 +54,12 @@ assertThat(page, title(), eventually(), is("Login Page"));
 assertThat(button, within(10, SECONDS), is(visible());
 ```
 
-A [[timeframe]] is a [[ticker]] object
-that knows how often to poll,
-and how long to poll before expiring.
-
-**The _eventually()_ timeframe.**
-The Hartley library defines the  _[[eventually()|Eventually]]_ method
-but does not implement it.
-You must implement it yourself.
-
-**The _within()_ timeframe.**
-Note that the Hartley library
-does not currently supply a _within()_ method.
-However,
-it is easy to [[write your own|Within]].
-
 ### See Also
 
   - How the [[parts of an expression|ConditionSyntax]] relate to each other.
   - [[Timeframes|timeframe]] and the [[default timeframe|Timeframe#default-timeframe]].
-  - How to write an _[[eventually()|Eventually]]_ method
-    to supply the default timeframe.
+  - The _[[eventually()|Eventually]]_ timeframe
+    and how to supply [[default tickers|Ticker#default-ticker]].
   - How to write a _[[within()|Within]]_ method
     to supply custom timeframes.
   - The [[subtle differences|UsageGuidelines#waits-versus-polled-assertions]]
