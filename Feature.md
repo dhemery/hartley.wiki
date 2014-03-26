@@ -1,4 +1,22 @@
-TBD
+### Features in Expressions
+
+In Hartley expressions,
+a _feature_
+is a _function object_
+that knows how to retrieve
+a specific piece of information
+about the state of the subject.
+
+For example:
+
+```
+assertThat(page, title(), is("Login Page"));
+```
+
+In this expression,
+the `title()` method
+returns a feature object
+that knows how to retrieve a page's title.
 
 ### The Future and Java 8
 
