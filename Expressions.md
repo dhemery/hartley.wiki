@@ -21,11 +21,14 @@ when(loginPage, is(loaded())).submitCredentials(USERNAME, PASSWORD);
 
 ### Key Benefits
 
-**Expressive.**
-With a little bit of consideration,
-you can write expressions
-that fully and precisely
-express their intentions in the code.
+**More functionality with less code.**
+Given a set of [[Features|feature]]
+for a class,
+and a set of [[Matchers|matcher]],
+you can combine them
+to express many, many new conditions
+_without writing additional methods_
+on the class.
 
 **Diagnostic.**
 When a Hartley assertion fails,
@@ -45,14 +48,18 @@ When a condition is not satisfied,
 the diagnostic message
 can describe the reason for dissatisfaction.
 
-**More functionality with less code.**
-Given a set of [[Features|feature]]
-for a class,
-and a set of [[Matchers|matcher]],
-you can combine them
-to express many, many new conditions
-_without writing additional methods_
-on the class.
+**Expressive.**
+With a little bit of consideration,
+you can write expressions
+that fully and precisely
+express their intentions in the code.
+
+**Large library of matchers.**
+Hartley expressions use Hamcrest [[Matchers|Matcher]]
+to express satisfaction criteria.
+That means you can express
+many, many conditions
+without writing any new criteria-matching code.
 
 ### Additional Details about the Syntax
 
