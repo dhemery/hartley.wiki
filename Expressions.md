@@ -33,6 +33,12 @@ to express many, many new conditions
 _without writing additional methods_
 on the class.
 
+**Expressive.**
+With a little bit of consideration,
+you can write expressions
+that fully and precisely
+express their intentions in the code.
+
 **Meaningful diagnostic information (almost) for free.**
 When a Hartley assertion fails,
 it automatically describes
@@ -51,13 +57,7 @@ When a condition is not satisfied,
 the diagnostic message
 can describe the reason for dissatisfaction.
 
-**Expressive.**
-With a little bit of consideration,
-you can write expressions
-that fully and precisely
-express their intentions in the code.
-
-**Large library of matchers.**
+**Take advantage of a large library of existing matchers.**
 Hartley expressions use Hamcrest [[Matchers|Matcher]]
 to express satisfaction criteria.
 Hamcrest comes standard
