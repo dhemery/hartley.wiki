@@ -57,9 +57,11 @@ express their intentions in the code.
 **Large library of matchers.**
 Hartley expressions use Hamcrest [[Matchers|Matcher]]
 to express satisfaction criteria.
-That means you can express
-many, many conditions
-without writing any new criteria-matching code.
+Hamcrest comes standard
+with an extensive library of matchers.
+You can use any of these matchers
+in your code
+without writing any new matcher code.
 
 ### Additional Details about the Syntax
 
