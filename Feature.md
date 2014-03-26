@@ -46,11 +46,11 @@ retrieved by the feature object.
 
 There are two methods for you to define:
 
- * `of(S subject)`:
-    This method retrieves the value of the feature
+ * The `of(S subject)` method
+    retrieves the value of the feature
     from the given subject.
- * `describeTo(Description description)`:
-    this method describes the feature
+ * The `describeTo(Description description)`
+    describes the feature
     for use in Hartley's diagnostic messages.
 
 For example:
@@ -70,9 +70,8 @@ public class PageTitle implements Feature<HtmlPage,String> {
 ```
 
 The `of()` method
-takes an `HtmlPage`
 retrieves the title
-of the page passed to it.
+of the `HtmlPage` object passed to it.
 
 The `describeTo()` method
 describes the feature
