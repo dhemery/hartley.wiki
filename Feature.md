@@ -44,6 +44,15 @@ The `F` type parameter
 identifies the type of value
 retrieved by the feature object.
 
+There are two methods for you to define:
+
+ * `of(S subject)`:
+    This method retrieves the value of the feature
+    from the given subject.
+ * `describeTo(Description description)`:
+    this method describes the feature
+    for use in Hartley's diagnostic messages.
+
 For example:
 
 ```
