@@ -44,7 +44,7 @@ When a Hartley assertion fails,
 it automatically describes
 _each [[component|ConditionSyntax]]_ of the expression.
 Given a tiny bit of work
-to make a component describes itself,
+to make a component describe itself,
 you get highly informative diagnostic messages
 without additional cost.
 
