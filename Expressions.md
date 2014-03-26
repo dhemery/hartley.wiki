@@ -44,7 +44,7 @@ When a Hartley assertion fails,
 it automatically describes
 _all of the components_ of the expression.
 Given a tiny bit of work
-to make component describes itself,
+to make a component describes itself,
 you get highly informative diagnostic messages
 without additional cost.
 
