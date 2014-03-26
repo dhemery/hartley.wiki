@@ -1,11 +1,21 @@
-### Features in Expressions
-
 In Hartley expressions,
 a _feature_
 is a _function object_
 that knows how to retrieve
 a specific piece of information
 about the state of the subject.
+
+### Features from Factory Methods
+
+In Hartley expressions,
+features are often expressed
+as _calls to factory methods_.
+The factory method
+creates the feature object and returns it.
+The expression method
+uses the feature object
+to obtain the specific piece of state information
+to evaluate.
 
 For example:
 
