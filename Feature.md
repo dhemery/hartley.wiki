@@ -113,7 +113,7 @@ public static Feature<HtmlPage,String> title() {
 }
 ```
 
-#### Anonymous Feature Classes
+#### Factory Methods can Create Anonymous Feature Classes
 
 You need not define a class for a feature.
 You can write your factory method
