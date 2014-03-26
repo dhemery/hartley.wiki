@@ -22,10 +22,13 @@ when(loginPage, is(loaded())).submitCredentials(USERNAME, PASSWORD);
 ### Key Benefits
 
 **More functionality with less code.**
+Most of the time,
+you can express a new condition
+_without writing any new methods._
 Given a set of [[Features|feature]]
 for a class,
 and a set of [[Matchers|matcher]],
-you can combine them
+you can simply combine them
 to express many, many new conditions
 _without writing additional methods_
 on the class.
