@@ -19,6 +19,41 @@ waitUntil(loginPage, is(loaded()));
 when(loginPage, is(loaded())).submitCredentials(USERNAME, PASSWORD);
 ```
 
+### Key Benefits
+
+**Expressive.**
+With a little bit of consideration,
+you can write expressions
+that fully and precisely
+express their intentions in the code.
+
+**Diagnostic.**
+When a Hartley assertion fails,
+it automatically describes
+_all of the components_ of the expression.
+Given a tiny bit of work
+to make component describes itself,
+you get highly informative diagnostic messages
+without additional cost.
+
+Every time the Hartley polling mechanism
+evaluates a condition
+it can emit a diagnostic message
+that fully and precisely
+describes the condition.
+When a condition is not satisfied,
+the diagnostic message
+can describe the reason for dissatisfaction.
+
+**More functionality with less code.**
+Given a set of [[Features|feature]]
+for a class,
+and a set of [[Matchers|matcher]],
+you can combine them
+to express many, many new conditions
+_without writing additional methods_
+on the class.
+
 ### Additional Details about the Syntax
 
 **Parts of a condition.**
@@ -54,4 +89,3 @@ without polling.
 ### See Also
 
   - [[Usage Guidelines|UsageGuidelines]]
-
