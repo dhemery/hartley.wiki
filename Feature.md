@@ -5,7 +5,7 @@ that knows how to retrieve
 a specific piece of information
 about the state of the subject.
 
-### Features from Factory Methods
+### Expressing Features in Hartley Expressions
 
 In Hartley expressions,
 features are often expressed
