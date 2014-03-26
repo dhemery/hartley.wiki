@@ -44,7 +44,7 @@ The `F` type parameter
 identifies the type of value
 retrieved by the feature object.
 
-There are two methods for you to define:
+There are two methods for you to implement:
 
  * The `of(S subject)` method
     retrieves the value of the feature
