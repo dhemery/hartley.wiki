@@ -30,7 +30,7 @@ to express many, many new conditions
 _without writing additional methods_
 on the class.
 
-**Diagnostic.**
+**Meaningful diagnostic information (almost) for free.**
 When a Hartley assertion fails,
 it automatically describes
 _all of the components_ of the expression.
