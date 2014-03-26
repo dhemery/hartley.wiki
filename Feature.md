@@ -72,7 +72,7 @@ The Hartley assertion and polling expressions
 include this name
 in the diagnostic messages they create.
 
-#### An Even Easier Way
+### A Helper Class for Creating Features
 
 Hartley's abstract `NamedFeature<S,F>`
 includes an implementation of the `describeTo()` method.
@@ -113,7 +113,7 @@ public static Feature<HtmlPage,String> title() {
 }
 ```
 
-#### Factory Methods can Create Anonymous Feature Classes
+### Anonymous Feature Classes
 
 You need not define a class for a feature.
 You can write your factory method
