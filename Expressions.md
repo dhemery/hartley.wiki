@@ -42,7 +42,7 @@ express their intentions in the code.
 **Meaningful diagnostic information (almost) for free.**
 When a Hartley assertion fails,
 it automatically describes
-_all of the components_ of the expression.
+_each [[component|ConditionSyntax]]_ of the expression.
 Given a tiny bit of work
 to make a component describes itself,
 you get highly informative diagnostic messages
