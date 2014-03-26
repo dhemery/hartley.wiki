@@ -4,6 +4,8 @@ is a _function object_
 that knows how to retrieve
 a specific piece of information
 about the state of the subject.
+The expression then evaluates
+this specific piece of state information.
 
 ### Expressing Features in Hartley Expressions
 
