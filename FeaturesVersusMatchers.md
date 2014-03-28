@@ -16,7 +16,7 @@ _A feature is a function
 that retrieves information
 about the [[subject]] of the expression._
 
-A `Matcher` is an object that determines whether its subject satisfies some criteria.
+A [[Matcher]] is an object that determines whether its subject satisfies some criteria.
 A matcher represents the criteria against which to evaluate its subjects.
 It takes the subject as its input
 and reports whether the subject satisfies the criteria represented by the matcher.
