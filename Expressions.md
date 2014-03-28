@@ -102,4 +102,5 @@ without polling.
 
   - [[Usage Guidelines|UsageGuidelines]]
   - [[How Expressions Work|HowExpressionsWork]]
+  - [Hartley Expression Library Source Code](https://github.com/dhemery/hartley/tree/master/src/main/java/com/dhemery/expressing)
   - [[Reading the Source Code|ExpressionSourceCode]]
