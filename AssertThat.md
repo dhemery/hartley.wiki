@@ -10,13 +10,13 @@ or [[polled|AssertThat#polled-assertions]].
 An immediate assertion
 asserts that its condition is _currently_ satisfied.
 
-  - If the condition is satisfied
+  - If the condition is satisfied,
     the method returns.
-  - If the condition is not satisfied
-    If the condition is not satisfied,
+  - If the condition is not satisfied,
     the method throws an `AssertionError`
-    that describes the unsatisfied condition.
-
+    that describes
+    both the condition
+    and the reason for dissatisfaction.
 
 Immediate assertions take two forms:
 
@@ -38,7 +38,9 @@ A polled assertion evaluates its condition repeatedly over some [[timeframe]].
     the method returns.
   - If the timeframe ends before the condition becomes satisfied,
     the method throws a `PollTimeoutException`
-    describing the unsatisfied condition.
+    that describes
+    both the condition
+    and the reason for satisfaction.
 
 To write a polled assertion,
 you insert a [[timeframe]] into the expression.
