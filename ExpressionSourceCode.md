@@ -12,7 +12,7 @@ by calling other Hartley methods.
 This fact,
 combined with the fact that
 the names make little sense outside their intended usage,
-can make [the source code](http://dhemery.com/hartley/src/com/dhemery/hartley/expressions)
+can make [the source code](http://github.com/dhemery/hartley/src/com/dhemery/hartley/expressions)
 difficult to understand at a glance.
 
 Here are some hints
