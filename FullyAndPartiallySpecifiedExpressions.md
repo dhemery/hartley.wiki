@@ -101,7 +101,7 @@ assertThat(page, is(displayed()), isQuietlyTrue());
 If your expression omits a timeframe,
 the expression method supplies a default timeframe.
 
-**Normally polled expressions.**
+**Normally [[polled|PolledExpressions]] expressions.**
 The _[[when()|When]]_
 and _[[waitUntil()|WaitUntil]]_ methods
 always poll the condition.
@@ -121,7 +121,7 @@ is equivalent to:
 waitUntil(page, title(), eventually(), is("Login Page"));
 ```
 
-**Normally non-polled expressions.**
+**Normally [[immediate|ImmediateExpressions]] expressions.**
 If you do not specify a timeframe
 for the _[[assertThat()|AssertThat]]_
 and _[[the()|The]]_ methods,
