@@ -109,15 +109,15 @@ assertThat(page, is(displayed()), isQuietlyTrue());
 If your expression omits a timeframe,
 the expression method supplies a default timeframe.
 
-The [[When|when()]] and [[WaitUntil|waitUntil()]] methods
+The [[when()|When]] and [[waitUntil()|WaitUntil]] methods
 always poll the condition.
 The default timeframe
 for these methods is:
-[[Eventually|`eventually()`]].
+[[eventually()|Eventually]].
 
 If you do not specify a timeframe,
-The [[AssertThat|assertThat()]]
-and [[The|the()]] methods
+The [[assertThat()|AssertThat]]
+and [[the()|The]] methods
 do not poll.
 The default timeframe
 for these methods is:
