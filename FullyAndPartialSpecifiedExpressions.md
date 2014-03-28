@@ -9,11 +9,11 @@ every component of the condition.
 A fully specified condition
 consists of three components:
 
- - The *subject* that the condition is about.
- - The *feature*
+ - The *[[subject]]* that the condition is about.
+ - The *[[feature]]*
    of the subject
    that must satisfy the satisfaction criteria.
- - The *satisfaction criteria*
+ - The *[[satisfaction criteria|Criteria]]*
    for the feature.
 
 A fully specified condition
@@ -47,10 +47,10 @@ a timeframe over which to evaluate the condition.
 So a _fully specified expression_
 explicitly provides four components:
 
- - The *subject*.
- - The *feature*.
- - The *satisfaction criteria*.
- - The *timeframe* over which to evaluate the condition.
+ - The *[[subject]]*.
+ - The *[[feature]]*.
+ - The *[[satisfaction criteria|Criteria]]*.
+ - The *[[timeframe]]* over which to evaluate the condition.
 
 A fully specified expression
 is satisfied if
@@ -69,20 +69,12 @@ The expression method
 will supply default values
 for the components that you omit.
 
-
 #### Omitting the Satisfaction Criteria
 
 If your expression
 specifies a `boolean` feature
 (a feature that yields a `boolean` value),
 you may omit the satisfaction criteria.
-The expression method
-will supply a default criterion:
-`isQuietlyTrue()`.
-This matcher is similar to Hamcrest's `is(true)` matcher,
-but `isQuietlyTrue()` always describes itself
-with an empty string
-so as not to inject noise into diagnostic messages.
 
 For example:
 
@@ -94,9 +86,9 @@ In this example,
 `is(displayed())` is a `boolean` feature.
 The expression does not specify
 the satisfaction criteria for this feature.
-So the `assertThat()` method
+So the _[[assertThat()|AssertThat]] method
 supplies the default criterion:
-`isQuietlyTrue()`.
+[[isQuietlyTrue()|IsQuietlyTrue]].
 
 So this expression is equivalent to:
 
@@ -109,16 +101,20 @@ assertThat(page, is(displayed()), isQuietlyTrue());
 If your expression omits a timeframe,
 the expression method supplies a default timeframe.
 
-The [[when()|When]] and [[waitUntil()|WaitUntil]] methods
+The _[[when()|When]]_
+and _[[waitUntil()|WaitUntil]]_ methods
 always poll the condition.
 The default timeframe
 for these methods is:
-[[eventually()|Eventually]].
+_[[eventually()|Eventually]]_.
 
-If you do not specify a timeframe,
-The [[assertThat()|AssertThat]]
-and [[the()|The]] methods
-do not poll.
-The default timeframe
-for these methods is:
+If you do not specify a timeframe
+for the _[[assertThat()|AssertThat]]_
+and _[[the()|The]]_ methods,
+the methods simply do their work
+without polling.
+You might say that
+the default timeframe
+for these methods is
 _immediately._
+
