@@ -108,6 +108,18 @@ The default timeframe
 for these methods is:
 _[[eventually()|Eventually]]_.
 
+So this expression:
+
+```java
+waitUntil(page, title(), is("Login Page"));
+```
+
+is equivalent to:
+
+```java
+waitUntil(page, title(), eventually(), is("Login Page"));
+```
+
 If you do not specify a timeframe
 for the _[[assertThat()|AssertThat]]_
 and _[[the()|The]]_ methods,
