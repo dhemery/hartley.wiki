@@ -39,12 +39,12 @@ So what's the difference?
 
 ### Evaluating Volatile Features
 
-The point of features
-is to allow evaluating a volatile feature
+My primary motivation for features
+was to allow evaluating a volatile feature
 without violating
 the design principles of matchers.
 
-*Unsatisfactory solution #1:*
+**Unsatisfactory idea #1:**
 _Let the matcher fetch the value._
 
 Problem:
@@ -62,7 +62,7 @@ Problem:
 This also violates the principle
 that matching should be inexpensive.
 
-*Unsatisfactory solution #2:*
+**Unsatisfactory idea #2:**
 _Have the matcher retain the fetched value._
 
 Problem: This violates the key design principle
@@ -87,7 +87,7 @@ Here's a troublesome scenario:
     but it uses the feature from subject 2
     in its description.
 
-*Unsatisfactory solution #3:*
+**Unsatisfactory idea #3:**
 _Have the matcher retain a map
 of feature value keyed by subject._
 
