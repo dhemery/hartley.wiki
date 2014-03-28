@@ -9,15 +9,12 @@ especially in assertions:
     Glass myGlass = ...;
     assertThat(myGlass, is(empty()));   // Hartley assertion with boolean feature
 
-A `Feature` is an object that retrieves some value from (or about) its subject.
-In the terminology of functional programming
-(which I wish I had used when I named this thing),
-a Hartley feature is a _function_ from one type to another.
-In Hartley expressions,
-a feature is a function from the _subject_ of the expression
-to some other type.
-It takes the subject as its input
-and produces a value based on the subject.
+A _[[feature]]_ is an object that retrieves some value from (or about) its subject.
+In the terminology of functional programming,
+a Hartley feature is a special kind of _function_ from one type to another:
+_A feature is a function
+that retrieves information
+about the [[subject]] of the expression._
 
 A `Matcher` is an object that determines whether its subject satisfies some criteria.
 A matcher represents the criteria against which to evaluate its subjects.
@@ -42,13 +39,13 @@ So what's the difference?
 
 ### Evaluating Volatile Features
 
-<!--
 The point of features
 is to allow evaluating a volatile feature
 without violating
 the design principles of matchers.
 
-1. Let the matcher fetch the value.
+*Unsatisfactory solution #1:*
+_Let the matcher fetch the value._
 
 Problem:
 Describing a mismatch
@@ -65,7 +62,8 @@ Problem:
 This also violates the principle
 that matching should be inexpensive.
 
-2. Have the matcher retain the fetched value.
+*Unsatisfactory solution #2:*
+_Have the matcher retain the fetched value._
 
 Problem: This violates the key design principle
 that matchers should be immutable.
@@ -89,9 +87,9 @@ Here's a troublesome scenario:
     but it uses the feature from subject 2
     in its description.
 
-3. Have the matcher retain a map
-   of feature value keyed by subject.
+*Unsatisfactory solution #3:*
+_Have the matcher retain a map
+of feature value keyed by subject._
 
 Problem:
 Retains values long after they are needed.
--->
