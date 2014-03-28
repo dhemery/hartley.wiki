@@ -86,7 +86,7 @@ In this example,
 `is(displayed())` is a `boolean` feature.
 The expression does not specify
 the satisfaction criteria for this feature.
-So the _[[assertThat()|AssertThat]] method
+So the _[[assertThat()|AssertThat]]_ method
 supplies the default criterion:
 [[isQuietlyTrue()|IsQuietlyTrue]].
 
