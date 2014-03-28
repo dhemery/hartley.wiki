@@ -47,7 +47,7 @@ There are two kinds of small steps:
    that do the work of evaluting the condition.
 
 If the method you've called
-_[[FullySpecifiedExpressions#partially-specified-conditions|partially]]_
+_[[partially|FullySpecifiedExpressions#partially-specified-conditions]]_
 specifies the condition,
 the method supplies one omitted component
 and calls the version of the method
