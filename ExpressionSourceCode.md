@@ -46,7 +46,7 @@ There are two kinds of small steps:
    into objects
    that perform the evaluation.
 
-### Supplying Default for Omitted Components
+### Supplying Default Values for Omitted Components
 
 If you write a
 _[[partially-specified expression|FullyAndPartiallySpecifiedExpressions#partially-specified-expressions]]_,
