@@ -132,10 +132,11 @@ Now that we have an expression that _fully specifies_ its condition,
 the work that remains is:
 
  1. Combine the subject and the feature
-    into an object called a _[[Sampler]]_.
+    into a _[[Sampler]]_
+    (in particular: a _[[FeatureSampler]]_).
  1. Combine the sampler and the satisfaction criteria
-    into an object
-    called a _[[SamplerCondition]]_.
+    into a _[[Condition]]_
+    (in particular: a _[[SamplerCondition]]_).
  1. Evaluate the condition (perhaps over time).
  1. Produce the result of the expression,
     depending on whether or not
