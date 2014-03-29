@@ -41,8 +41,11 @@ and takes one small step
 toward the version that does the real work.
 There are two kinds of small steps:
 
- - Supply default values for components that were not specified in the expression.  
- - Consolidate the components of a fully specified condition
+ - **A _supply_ step** supplies default values
+   for one or more of the components
+   that were not specified in the expression.  
+ - **A _consolidate_ step**
+   consolidates the components of a fully specified condition
    into objects
    that perform the evaluation.
 
