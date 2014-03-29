@@ -122,15 +122,18 @@ Consider this expression:
 assertThat(page, title(), is("Login Page");
 ```
 
-This expression _fully specifies_ its condition.
+Now that we have an expression that _fully specifies_ its condition,
+the remaining steps
+_consolidate_ these components
+step by step
+into a _Condition_ object.
 
-We have a few more small steps to go
-before we evaluate the condition:
+The remaining steps are:
 
  1. Combine the subject and the feature
     into an object called a _[[Sampler]]_.
  1. Combine the sampler and the satisfaction criteria
     into an object
     called a _[[SamplerCondition]]_.
- 1. (Finally!) either perform the evaluation
+ 1. (Finally!) either perform the evaluation directly,
     or call the method that will perform the evaluation.
