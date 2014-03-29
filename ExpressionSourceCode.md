@@ -38,20 +38,24 @@ Every other version
 of the method
 takes the parameters you've passed it
 and takes one small step
-toward the version that does the work.
+toward the version that does the real work.
 There are two kinds of small steps:
 
- - Supply default components.
- - Consolide pieces of a fully specified condition
+ - Supply default values for components that were not specified in the expression.  
+ - Consolidate the components of a fully specified condition
    into objects
-   that do the work of evaluting the condition.
+   that perform the evaluation.
 
-If the method you've called
-_[[partially|FullyAndPartiallySpecifiedExpressions#partially-specified-expressions]]_
-specifies the condition,
-the method supplies one omitted component
-and calls the version of the method
-that takes that component.
+### Supplying Default for Omitted Components
+
+If you write a
+_[[partially-specified expression|FullyAndPartiallySpecifiedExpressions#partially-specified-expressions]]_,
+the expression method:
+
+ 1. Supplies default values for one or more omitted components.
+ 1. Calls the version of the method
+    that takes those components
+    in addition to the ones that you supplied.
 
 ### Example Small Step: Supplying a Default Satisfaction Criterion
 
@@ -109,3 +113,24 @@ It supplies a default timeframe for polling
 (`eventually()`),
 and calls the version of `waitUntil()`
 that accepts the additional component.
+
+### Consolidating Expression Components
+
+Consider this expression:
+
+```java
+assertThat(page, title(), is("Login Page");
+```
+
+This expression _fully specifies_ its condition.
+
+We have a few more small steps to go
+before we evaluate the condition:
+
+ 1. Combine the subject and the feature
+    into an object called a _[[Sampler]]_.
+ 1. Combine the sampler and the satisfaction criteria
+    into an object
+    called a _[[SamplerCondition]]_.
+ 1. (Finally!) either perform the evaluation
+    or call the method that will perform the evaluation.
