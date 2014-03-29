@@ -1,6 +1,6 @@
 The Hartley expression methods
-are designed
-to read beautifully
+are named
+so that they read beautifully
 in test code.
 They do not always read beautifully
 (or even coherently)
