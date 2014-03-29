@@ -49,18 +49,21 @@ There are two kinds of small steps:
    into objects
    that perform the evaluation.
 
-### Supplying Default Values for Omitted Components
+### Supply Steps
 
-If you write a
-_[[partially-specified expression|FullyAndPartiallySpecifiedExpressions#partially-specified-expressions]]_,
-the expression method:
+Each expression method
+that forms a
+_[[partially-specified expression|FullyAndPartiallySpecifiedExpressions#partially-specified-expressions]]_
+performs a _supply step_.
 
- 1. Supplies default values for one or more omitted components.
+A supply step:
+
+ 1. Creates default values for one or more omitted components.
  1. Calls the version of the method
     that takes those components
     in addition to the ones that you supplied.
 
-### Example Small Step: Supplying a Default Satisfaction Criterion
+### Example Supply Step: Supplying a Default Satisfaction Criterion
 
 Here is an example
 of one method
@@ -89,7 +92,7 @@ It supplies a default satisfaction criterion
 and calls the version of `assertThat()`
 that accepts the additional component (the matcher).
 
-### Example Small Step: Supplying a Default Polling Timeframe
+### Example Supply Step: Supplying a Default Polling Timeframe
 
 Here is an example
 of one method
@@ -126,9 +129,9 @@ assertThat(page, title(), is("Login Page");
 ```
 
 Now that we have an expression that _fully specifies_ its condition,
-the remaining steps
-_consolidate_ these components
-step by step
+the work that remains
+is to  _consolidate_ these components,
+step by step,
 into a _Condition_ object.
 
 The remaining steps are:
