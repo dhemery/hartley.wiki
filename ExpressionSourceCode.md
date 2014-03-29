@@ -29,7 +29,7 @@ In general,
 this method
 takes a [[Condition]] object,
 evaluates it,
-and response appropriately
+and responds appropriately
 depending on whether the condition is satisfied.
 
 ### Other Methods Take Small Steps
