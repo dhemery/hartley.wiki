@@ -129,17 +129,14 @@ assertThat(page, title(), is("Login Page");
 ```
 
 Now that we have an expression that _fully specifies_ its condition,
-the work that remains
-is to  _consolidate_ these components,
-step by step,
-into a _Condition_ object.
-
-The remaining steps are:
+the work that remains is:
 
  1. Combine the subject and the feature
     into an object called a _[[Sampler]]_.
  1. Combine the sampler and the satisfaction criteria
     into an object
     called a _[[SamplerCondition]]_.
- 1. (Finally!) either perform the evaluation directly,
-    or call the method that will perform the evaluation.
+ 1. Evaluate the condition (perhaps over time).
+ 1. Produce the result of the expression,
+    depending on whether or not
+    the condition was satisfied.
