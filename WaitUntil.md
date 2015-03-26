@@ -1,6 +1,6 @@
 A _waitUntil()_ expression waits until its condition is satisfied.
 
-Each form of _when()_ expression evalutes its condition repeatedly over some timeframe.
+Each form of _waitUntil()_ expression evalutes its condition repeatedly over some timeframe.
 
   - If the condition is satisfied within the timeframe,
     the method returns.
